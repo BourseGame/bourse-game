@@ -196,7 +196,13 @@ td:nth-child(1){width:38%!important}td:nth-child(2){width:15%!important}td:nth-c
 
 <div class="card" data-tab="halal"><h3 style="margin-top:0" data-i="halalTitle">🕌 الاستثمار الحلال — فحص شرعي للأسهم</h3>
 <p class="muted" data-i="pHalal">كثير من المستثمرين يريدون الاستثمار بشرط ألا يخالف نشاط الشركة الشريعة: لا خمور، لا قمار، لا لحم خنزير، لا بنوك ربوية، ولا شركات تعتاش على الحروب وصناعة السلاح. هذا الفحص التعليمي يطبّق معايير مشهورة (مثل معايير AAOIFI): النشاط الأساسي حلال، والدخل المحرّم أقل من 5%، والديون الربوية أقل من 30% من القيمة السوقية.</p>
-<p><label><input type="checkbox" id="halalOnly"> إظهار الأسهم المتوافقة شرعيًا فقط</label></p>
+<div class="muted" style="border:1px solid #22385c;border-radius:14px;padding:12px;margin:10px 0;line-height:1.9">
+<b style="color:#e8bc67">معايير الفحص (AAOIFI / داو جونز الإسلامي):</b><br>
+🟢 <b>متوافق:</b> النشاط الأساسي حلال، والدخل من أنشطة محرّمة (خمور، قمار، لحم خنزير، فوائد، تأمين تقليدي، ترفيه محرّم) أقل من 5% من الإيرادات، والديون الربوية أقل من 30% من القيمة السوقية، والنقد والودائع الربوية أقل من 30%.<br>
+🟡 <b>مختلف فيه / مشكوك:</b> نشاط أساسي حلال لكن فيه نسبة دخل أو ديون تقترب من الحد أو تتجاوزه عند بعض الهيئات، أو تعرّض جزئي لقطاع محرّم — يحتاج تطهيرًا وتحققًا.<br>
+🔴 <b>غير متوافق:</b> النشاط الأساسي محرّم (بنك/تأمين تقليدي، خمور، قمار) أو تجاوز واضح للحدود.<br>
+⚪ <b>يحتاج فحصًا:</b> لا توجد بيانات كافية عندنا بعد — لا نحكم عليه حتى يُفحص من مصدر شرعي موثوق.<br>
+⚠️ هذا تصنيف تعليمي مبسّط مبني على النشاط المعلن، وليس فتوى ولا بديلًا عن هيئة شرعية معتمدة قبل أي استثمار حقيقي.</div><p><label><input type="checkbox" id="halalOnly"> إظهار الأسهم المتوافقة شرعيًا فقط</label></p>
 <div id="halalInfo" class="muted" data-i="pHalalInfo">فعّل الخيار لتصفية الشاشة، واضغط أي سهم لعرض تفاصيل فحصه الشرعي هنا.</div>
 <p class="muted" data-i="pFatwa">⚠️ فحص تعليمي مبسّط وليس فتوى — تحقق دائمًا من مصدر شرعي موثوق قبل الاستثمار الحقيقي، ولا تنسَ تطهير الأرباح من أي نسبة دخل غير متوافق وزكاة الأسهم.</p></div>
 
@@ -388,8 +394,8 @@ function render(){
  for(const [sym,name] of M.stocks){if($('halalOnly')&&$('halalOnly').checked&&(HALAL[sym]||[])[0]!=='ok')continue;const q=prices[sym];const tr=document.createElement('tr');
   tr.className='stock'+(selected===sym?' sel':'');tr.onclick=()=>{selected=sym;const hh=HALAL[sym];if(hh)$('halalInfo').innerHTML=`<b>${name} (${sym})</b> — ${HALAL_BADGE[hh[0]]}<br>${hh[1]}`;render()};
   if(q){const ch=(q.price-q.prev)/q.prev*100;
-   tr.innerHTML=`<td>${dispName(sym,name)} ${HALAL_BADGE[(HALAL[sym]||['mix'])[0]]}</td><td>${sym}</td><td><b>${fmt(q.price)}</b></td><td class="${ch>=0?'up':'down'}">${ch>=0?'▲':'▼'} ${Math.abs(ch).toFixed(2)}%</td><td>${state.hold[sym]||0}</td>`;}
-  else tr.innerHTML=`<td>${dispName(sym,name)} ${HALAL_BADGE[(HALAL[sym]||['mix'])[0]]}</td><td>${sym}</td><td colspan="3" class="muted">…</td>`;
+   tr.innerHTML=`<td>${dispName(sym,name)} ${HALAL_BADGE[(HALAL[sym]||['unknown'])[0]]}</td><td>${sym}</td><td><b>${fmt(q.price)}</b></td><td class="${ch>=0?'up':'down'}">${ch>=0?'▲':'▼'} ${Math.abs(ch).toFixed(2)}%</td><td>${state.hold[sym]||0}</td>`;}
+  else tr.innerHTML=`<td>${dispName(sym,name)} ${HALAL_BADGE[(HALAL[sym]||['unknown'])[0]]}</td><td>${sym}</td><td colspan="3" class="muted">…</td>`;
   tb.appendChild(tr);}
  let holdings=0,ph='';
  for(const sym in state.hold){if(state.hold[sym]>0&&prices[sym]){const v=state.hold[sym]*priceUSD(sym);holdings+=v;
@@ -456,7 +462,7 @@ META:['mix','تواصل اجتماعي — إعلانات لمنتجات محر�
 '7010.SR':['ok','اتصالات — نشاط حلال'],
 'COMI.CA':['no','بنك تقليدي — فوائد ربوية'],'HRHO.CA':['no','خدمات مالية تقليدية — فوائد ربوية'],
 'EMAAR.AE':['mix','عقارات — تمويل وديون تحتاج فحصًا'],'DIB.AE':['ok','دبي الإسلامي — بنك إسلامي']};
-const HALAL_BADGE={ok:'<span class="dot" style="background:#2ecc71"></span><span class="badgeTxt" style="color:#2ecc71">متوافق</span>',mix:'<span class="dot" style="background:#e8bc67"></span><span class="badgeTxt" style="color:#e8bc67">مختلف فيه</span>',no:'<span class="dot" style="background:#ff5c5c"></span><span class="badgeTxt" style="color:#ff5c5c">غير متوافق</span>'};
+const HALAL_BADGE={ok:'<span class="dot" style="background:#2ecc71"></span><span class="badgeTxt" style="color:#2ecc71">متوافق</span>',mix:'<span class="dot" style="background:#e8bc67"></span><span class="badgeTxt" style="color:#e8bc67">مختلف فيه</span>',no:'<span class="dot" style="background:#ff5c5c"></span><span class="badgeTxt" style="color:#ff5c5c">غير متوافق</span>',unknown:'<span class="dot" style="background:#8a97a8"></span><span class="badgeTxt" style="color:#8a97a8">يحتاج فحصًا</span>'};
 $('halalOnly').onchange=render;
 
 
@@ -467,7 +473,7 @@ async function unifiedSearch(){const q=$('searchQ').value.trim().toLowerCase(),f
  for(const c in MARKETS){if(fc&&c!==fc)continue;
   for(const [sym,name] of MARKETS[c].stocks){
    if(q&&!(name.toLowerCase().includes(q)||sym.toLowerCase().includes(q)))continue;
-   const hs=(HALAL[sym]||['mix'])[0];if(fh&&hs!==fh)continue;
+   const hs=(HALAL[sym]||['unknown'])[0];if(fh&&hs!==fh)continue;
    if(!prices[sym]){const qq=await quote(sym);if(qq)prices[sym]=qq;}
    const p=prices[sym];if(!p)continue;
    const ch=(p.price-p.prev)/p.prev*100;
