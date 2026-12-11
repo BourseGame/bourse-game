@@ -16,7 +16,20 @@ tr.stock{cursor:pointer}tr.stock:hover{background:#16263f}tr.sel{background:#1a3
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
 .big{font-size:26px;font-weight:700}canvas{width:100%;height:220px;background:#0d1830;border-radius:10px}
 .tip{border-right:4px solid #e8bc67;padding:8px 12px;background:#16263f;border-radius:8px;margin:8px 0}
-</style></head><body>
+</style>
+<style>
+body{margin:0}
+.wrap{max-width:1100px;margin:auto;padding:14px;transition:max-width .3s}
+body.phone .wrap{max-width:430px}
+body.phone .grid2{grid-template-columns:1fr!important}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;position:sticky;top:0;background:#0b1220;padding:10px 0;z-index:5}
+.tabs button{background:#111c30;color:#9fb6d4;border:1px solid #22385c}
+.tabs button.on{background:#17315c;color:#fff;border-color:#e8bc67}
+.modebar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.modebar button.on{background:#e8bc67;color:#0b1220;font-weight:700}
+details.card summary{cursor:pointer;font-weight:700;font-size:17px}
+</style>
+</head><body><div class="wrap">
 <header><div><h1>📈 لعبة البورصة</h1><div class="sub">أسعار حقيقية من الأسواق العالمية • رصيد افتراضي 1000$ • تعلّم بدون مخاطرة</div></div>
 <div><label data-i="country">البلد / البورصة: </label><select id="country"></select> <label data-i="lang">اللغة: </label><select id="lang"></select></div></header>
 <div class="wrap">
@@ -28,6 +41,21 @@ tr.stock{cursor:pointer}tr.stock:hover{background:#16263f}tr.sel{background:#1a3
 <div id="indexVal" class="muted">جاري جلب الأسعار الحقيقية…</div>
 <div class="muted" id="updated"></div></div>
 </div>
+
+<div class="modebar card" style="padding:10px 14px">
+<span>العرض:</span>
+<button id="modePhone" onclick="setMode('phone')">📱 وضع الهاتف</button>
+<button id="modeBrowser" onclick="setMode('browser')">🖥️ وضع المتصفح</button>
+<span class="muted" style="margin-inline-start:auto">الإعدادات المتقدمة مخفية داخل أقسامها — افتحها عند الحاجة فقط</span>
+</div>
+<nav class="tabs" id="tabs">
+<button data-t="market" class="on" onclick="showTab('market',this)">📈 السوق</button>
+<button data-t="search" onclick="showTab('search',this)">🔎 البحث الموحّد</button>
+<button data-t="halal" onclick="showTab('halal',this)">🕌 الاستثمار الحلال</button>
+<button data-t="ai" onclick="showTab('ai',this)">🤖 الذكاء الاصطناعي</button>
+<button data-t="account" onclick="showTab('account',this)">👤 حسابي والصدارة</button>
+<button data-t="learn" onclick="showTab('learn',this)">🎓 تعلّم</button>
+</nav>
 <div class="card"><h3 style="margin-top:0" data-i="screen">شاشة الأسعار الحقيقية</h3>
 <table><thead><tr><th data-i="company">الشركة</th><th data-i="symbol">الرمز</th><th data-i="price">السعر</th><th data-i="today">تغير اليوم</th><th data-i="own">أملك</th></tr></thead>
 <tbody id="rows"></tbody></table>
@@ -339,6 +367,26 @@ async function loadBoard(){if(!sb)return;
 function totalValue(){let t=state.cash;for(const s in state.hold)if(prices[s])t+=state.hold[s]*prices[s].price;return t;}
 setInterval(saveCloud,30000);
 
+
+function setMode(m){document.body.classList.toggle('phone',m==='phone');
+ $('modePhone').classList.toggle('on',m==='phone');
+ $('modeBrowser').classList.toggle('on',m==='browser');
+ localStorage.setItem('bourseMode',m);}
+function showTab(t,btn){document.querySelectorAll('#tabs button').forEach(b=>b.classList.remove('on'));
+ btn.classList.add('on');
+ document.querySelectorAll('[data-tab]').forEach(el=>el.style.display=el.dataset.tab===t?'':'none');
+ window.scrollTo({top:0,behavior:'smooth'});}
+function assignTabs(){document.querySelectorAll('.card').forEach(c=>{const tx=c.textContent;
+ if(tx.includes('البحث الموحّد'))c.dataset.tab='search';
+ else if(tx.includes('الاستثمار الحلال —')||tx.includes('حاسبة تطهير'))c.dataset.tab='halal';
+ else if(tx.includes('مساعد ذكاء اصطناعي'))c.dataset.tab='ai';
+ else if(tx.includes('حسابي')&&tx.includes('لوحة الصدارة'))c.dataset.tab='account';
+ else if(tx.includes('تعلّم التداول')||c.querySelector('[data-i="learn"]'))c.dataset.tab='learn';
+ else if(!c.querySelector('#flagImg')&&!c.classList.contains('modebar'))c.dataset.tab='market';});
+ document.querySelectorAll('[data-tab]').forEach(el=>el.style.display=el.dataset.tab==='market'?'':'none');}
+assignTabs();
+setMode(localStorage.getItem('bourseMode')||(innerWidth<600?'phone':'browser'));
+
 const aiP=$('aiProvider');
 aiP.onchange=()=>{$('customRow').style.display=aiP.value==='custom'?'block':'none';
  $('aiKey').value=localStorage.getItem('aiKey_'+aiP.value)||'';};
@@ -370,4 +418,4 @@ async function askAI(){const key=$('aiKey').value.trim(),out=$('aiOut');
   out.textContent=text;}catch(e){out.textContent='تعذر الاتصال بالأداة: '+e.message+' — جرّب زر النسخ المجاني.';}}
 
 refresh();setInterval(refresh,60000);
-</script></body></html>
+</script></div></body></html>
