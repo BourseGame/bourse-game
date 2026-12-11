@@ -127,6 +127,12 @@ table{width:100%}
 td{overflow:visible!important;text-overflow:clip!important;white-space:normal!important;word-break:break-word}
 @media(max-width:560px){table{font-size:12px}td:nth-child(3),td:nth-child(4){font-size:12px}}
 </style>
+
+<style>
+td:nth-child(1){width:38%!important}td:nth-child(2){width:15%!important}td:nth-child(3){width:22%!important}td:nth-child(4){width:17%!important}td:nth-child(5){width:8%!important}
+.badgeTxt{display:inline!important;white-space:nowrap}
+.dot{margin-inline-end:4px}
+</style>
 </head><body><div class="wrap">
 <header class="card" style="background:linear-gradient(120deg,#0a2540 55%,#123a63);overflow:hidden;position:relative">
 <div style="display:flex;gap:16px;align-items:center">
@@ -362,7 +368,7 @@ async function refresh(){
  const M=MARKETS[country];$('indexName').textContent=M.indexName;
  const idx=await quote(M.index);
  if(idx){const ch=(idx.price-idx.prev)/idx.prev*100;
-  $('indexVal').innerHTML=`${idx.price.toLocaleString(undefined,{maximumFractionDigits:2})} <span class="${ch>=0?'up':'down'}">${ch>=0?'▲':'▼'} ${Math.abs(ch).toFixed(2)}%</span>`;}
+  $('indexVal').innerHTML=`${idx.price.toLocaleString('en-US',{maximumFractionDigits:2})} <span class="${ch>=0?'up':'down'}">${ch>=0?'▲':'▼'} ${Math.abs(ch).toFixed(2)}%</span>`;}
  await Promise.all(M.stocks.map(async([sym])=>{const q=await quote(sym);if(q){prices[sym]=q;history[sym]=q.closes;}}));
  $('updated').textContent=(LANG==='ar'?'آخر تحديث: ':'Updated: ')+new Date().toLocaleTimeString(LANG);try{localStorage.setItem('bourseCache',JSON.stringify({p:prices,h:history}));}catch(e){}
  render();
@@ -373,7 +379,7 @@ const FX_FALLBACK={'$':1,'£':1.27,'€':1.08,'¥':0.0066,'ر.س':0.267,'ج.م':
 let FX={...FX_FALLBACK};
 function usdRate(c){const cur=(MARKETS[c||country]||{}).cur;return FX[cur]||1;}
 function priceUSD(sym,c){return prices[sym]?prices[sym].price*usdRate(c||(state.holdCountry||{})[sym]):0;}
-function fmt(n){return MARKETS[country].cur+n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function fmt(n){return MARKETS[country].cur+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
 function render(){
  const M=MARKETS[country];let tb=$('rows');tb.innerHTML='';
  for(const [sym,name] of M.stocks){if($('halalOnly')&&$('halalOnly').checked&&(HALAL[sym]||[])[0]!=='ok')continue;const q=prices[sym];const tr=document.createElement('tr');
@@ -384,10 +390,10 @@ function render(){
   tb.appendChild(tr);}
  let holdings=0,ph='';
  for(const sym in state.hold){if(state.hold[sym]>0&&prices[sym]){const v=state.hold[sym]*priceUSD(sym);holdings+=v;
-  ph+=`<div>${sym}: ${state.hold[sym]} سهم = <b>$${v.toFixed(2)}</b></div>`;}}
+  ph+=`<div dir="rtl">${sym}: ${state.hold[sym]} سهم = <b dir="ltr">$${v.toFixed(2)}</b></div>`;}}
  $('portfolio').innerHTML=ph||(LANG==='ar'?'لا أسهم بعد — اشترِ أول سهم لك!':'No shares yet — buy your first!');
- $('cash').textContent='$'+state.cash.toLocaleString(undefined,{minimumFractionDigits:2});
- const tot=state.cash+holdings;$('total').textContent='$'+tot.toLocaleString(undefined,{minimumFractionDigits:2});
+ $('cash').textContent='$'+state.cash.toLocaleString('en-US',{minimumFractionDigits:2});
+ const tot=state.cash+holdings;$('total').textContent='$'+tot.toLocaleString('en-US',{minimumFractionDigits:2});
  const pl=tot-1000;$('pl').innerHTML=`<span class="${pl>=0?'up':'down'}">${pl>=0?'+':''}$${pl.toFixed(2)}</span>`;
  if(selected&&prices[selected]){$('chartTitle').textContent=(LANG==='ar'?'الرسم البياني — ':'Chart — ')+selected+' ('+fmt(prices[selected].price)+')';
   $('tradeInfo').textContent=(LANG==='ar'?`السهم المختار: ${selected} بسعر ${fmt(prices[selected].price)} — تملك ${state.hold[selected]||0} سهم.`:`Selected: ${selected} at ${fmt(prices[selected].price)} — you own ${state.hold[selected]||0} shares.`);
