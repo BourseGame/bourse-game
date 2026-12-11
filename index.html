@@ -57,10 +57,10 @@ tr{border-top:1px solid #1d2f4f}td,th{padding:10px 6px;text-align:start}
 <div><label data-i="country">البلد / البورصة: </label><select id="country"></select> <label data-i="lang">اللغة: </label><select id="lang"></select></div></header>
 <div class="wrap">
 <div class="grid">
-<div class="card"><div class="muted" data-i="cash">رصيدك النقدي</div><div class="big" id="cash">$1,000.00</div>
+<div class="card" data-tab="search"><div class="muted" data-i="cash">رصيدك النقدي</div><div class="big" id="cash">$1,000.00</div>
 <div class="muted"><span data-i="total">قيمة المحفظة الكلية</span>: <b id="total">$1,000.00</b> • <span data-i="pl">الربح/الخسارة</span>: <b id="pl">$0.00</b></div>
 <button onclick="resetGame()" data-i="reset">🔄 إعادة البدء بـ 1000$</button></div>
-<div class="card"><div class="muted" data-i="index">مؤشر السوق المختار</div><div class="big" id="indexName">—</div>
+<div class="card" data-tab="account"><div class="muted" data-i="index">مؤشر السوق المختار</div><div class="big" id="indexName">—</div>
 <div id="indexVal" class="muted">جاري جلب الأسعار الحقيقية…</div>
 <div class="muted" id="updated"></div></div>
 </div>
@@ -68,14 +68,14 @@ tr{border-top:1px solid #1d2f4f}td,th{padding:10px 6px;text-align:start}
 
 <div style="display:flex;align-items:center;gap:12px;margin:14px 0 4px">
 <button class="menuBtn" onclick="document.getElementById('mainMenu').classList.toggle('open')">☰</button>
-<span style="color:#e8bc67;font-weight:700;font-size:18px">القائمة الرئيسية</span></div>
+<span data-i="mainMenu" style="color:#e8bc67;font-weight:700;font-size:18px">القائمة الرئيسية</span></div>
 <nav class="mainMenu" id="mainMenu">
-<button data-t="market" class="on" onclick="showTab('market',this)">📈 السوق وشاشة الأسعار</button>
-<button data-t="search" onclick="showTab('search',this)">🔎 البحث الموحّد في بورصات العالم</button>
-<button data-t="halal" onclick="showTab('halal',this)">🕌 الاستثمار الحلال والحاسبة</button>
-<button data-t="ai" onclick="showTab('ai',this)">🤖 مساعد الذكاء الاصطناعي</button>
-<button data-t="account" onclick="showTab('account',this)">👤 حسابي ولوحة الصدارة</button>
-<button data-t="learn" onclick="showTab('learn',this)">🎓 تعلّم التداول</button>
+<button data-i="tabMarket" data-t="market" class="on" onclick="showTab('market',this)">📈 السوق وشاشة الأسعار</button>
+<button data-i="tabSearch" data-t="search" onclick="showTab('search',this)">🔎 البحث الموحّد في بورصات العالم</button>
+<button data-i="tabHalal" data-t="halal" onclick="showTab('halal',this)">🕌 الاستثمار الحلال والحاسبة</button>
+<button data-i="tabAI" data-t="ai" onclick="showTab('ai',this)">🤖 مساعد الذكاء الاصطناعي</button>
+<button data-i="tabAccount" data-t="account" onclick="showTab('account',this)">👤 حسابي ولوحة الصدارة</button>
+<button data-i="tabLearn" data-t="learn" onclick="showTab('learn',this)">🎓 تعلّم التداول</button>
 </nav>
 <div class="modebar card" style="padding:10px 14px">
 <span>العرض:</span>
@@ -84,12 +84,12 @@ tr{border-top:1px solid #1d2f4f}td,th{padding:10px 6px;text-align:start}
 <span class="muted" style="margin-inline-start:auto" data-i="pSettings">الإعدادات المتقدمة مخفية داخل أقسامها — افتحها عند الحاجة فقط</span>
 </div>
 <nav class="tabs" id="tabs">
-<button data-t="market" class="on" data-i="tabMarket" onclick="showTab('market',this)">📈 السوق</button>
-<button data-t="search" data-i="tabSearch" onclick="showTab('search',this)">🔎 البحث الموحّد</button>
-<button data-t="halal" data-i="tabHalal" onclick="showTab('halal',this)">🕌 الاستثمار الحلال</button>
-<button data-t="ai" data-i="tabAI" onclick="showTab('ai',this)">🤖 الذكاء الاصطناعي</button>
-<button data-t="account" data-i="tabAccount" onclick="showTab('account',this)">👤 حسابي والصدارة</button>
-<button data-t="learn" data-i="tabLearn" onclick="showTab('learn',this)">🎓 تعلّم</button>
+<button data-i="tabMarket" data-t="market" class="on" data-i="tabMarket" onclick="showTab('market',this)">📈 السوق</button>
+<button data-i="tabSearch" data-t="search" data-i="tabSearch" onclick="showTab('search',this)">🔎 البحث الموحّد</button>
+<button data-i="tabHalal" data-t="halal" data-i="tabHalal" onclick="showTab('halal',this)">🕌 الاستثمار الحلال</button>
+<button data-i="tabAI" data-t="ai" data-i="tabAI" onclick="showTab('ai',this)">🤖 الذكاء الاصطناعي</button>
+<button data-i="tabAccount" data-t="account" data-i="tabAccount" onclick="showTab('account',this)">👤 حسابي والصدارة</button>
+<button data-i="tabLearn" data-t="learn" data-i="tabLearn" onclick="showTab('learn',this)">🎓 تعلّم</button>
 </nav>
 <div class="card"><h3 style="margin-top:0" data-i="screen">شاشة الأسعار الحقيقية</h3>
 <table><thead><tr><th data-i="company">الشركة</th><th data-i="symbol">الرمز</th><th data-i="price">السعر</th><th data-i="today">تغير اليوم</th><th data-i="own">أملك</th></tr></thead>
@@ -107,7 +107,7 @@ tr{border-top:1px solid #1d2f4f}td,th{padding:10px 6px;text-align:start}
 </div>
 
 
-<div class="card"><h3 style="margin-top:0" data-i="halalTitle">🕌 الاستثمار الحلال — فحص شرعي للأسهم</h3>
+<div class="card" data-tab="halal"><h3 style="margin-top:0" data-i="halalTitle">🕌 الاستثمار الحلال — فحص شرعي للأسهم</h3>
 <p class="muted" data-i="pHalal">كثير من المستثمرين يريدون الاستثمار بشرط ألا يخالف نشاط الشركة الشريعة: لا خمور، لا قمار، لا لحم خنزير، لا بنوك ربوية، ولا شركات تعتاش على الحروب وصناعة السلاح. هذا الفحص التعليمي يطبّق معايير مشهورة (مثل معايير AAOIFI): النشاط الأساسي حلال، والدخل المحرّم أقل من 5%، والديون الربوية أقل من 30% من القيمة السوقية.</p>
 <p><label><input type="checkbox" id="halalOnly"> إظهار الأسهم المتوافقة شرعيًا فقط</label></p>
 <div id="halalInfo" class="muted" data-i="pHalalInfo">فعّل الخيار لتصفية الشاشة، واضغط أي سهم لعرض تفاصيل فحصه الشرعي هنا.</div>
@@ -134,9 +134,9 @@ tr{border-top:1px solid #1d2f4f}td,th{padding:10px 6px;text-align:start}
 <input id="fMax" type="number" placeholder="أقصى سعر" style="width:110px">
 <button data-i="searchBtn" onclick="unifiedSearch()">بحث</button></p>
 <div id="searchOut" class="muted">نتائج البحث ستظهر هنا.</div></div>
-<div class="card"><h3 style="margin-top:0" data-i="calcTitle">🧮 حاسبة تطهير الأرباح وزكاة الأسهم</h3>
+<div class="card" data-tab="halal"><h3 style="margin-top:0" data-i="calcTitle">🧮 حاسبة تطهير الأرباح وزكاة الأسهم</h3>
 <p class="muted" data-i="pCalc">التطهير: تبرّع بنسبة الدخل غير المتوافق من أرباحك. الزكاة: 2.5% من قيمة محفظتك عند تمام الحول وبلوغ النصاب.</p>
-<p><label>نسبة الدخل غير المتوافق %: </label><input id="purPct" type="number" value="2" min="0" max="100" style="width:80px">
+<p><label>نسبة الدخل غير المتوافق %: </label><input id="purPct" type="number" oninput="calcPurify()" value="2" min="0" max="100" style="width:80px">
 <button onclick="calcPurify()">احسب</button></p>
 <div id="purOut" class="muted"></div>
 <p><label>نطاق الحساب: </label><select id="calcScope" onchange="calcPurify()">
@@ -146,7 +146,7 @@ tr{border-top:1px solid #1d2f4f}td,th{padding:10px 6px;text-align:start}
 
 <h4>🌙 محفظة حلال نموذجية للمقارنة</h4>
 <div id="halalModel" class="muted">سلة متساوية من الأسهم الخضراء في السوق المختار — قارن أداءها اليوم بمحفظتك.</div></div>
-<div class="card"><h3 style="margin-top:0" data-i="aiTitle">🤖 مساعد ذكاء اصطناعي لتحليل السوق</h3>
+<div class="card" data-tab="ai"><h3 style="margin-top:0" data-i="aiTitle">🤖 مساعد ذكاء اصطناعي لتحليل السوق</h3>
 <p class="muted" data-i="pAI">اربط أداتك المفضلة بمفتاح API الخاص بك (يُحفظ في متصفحك فقط ولا يصلنا أبدًا)، أو انسخ التحليل الجاهز والصقه في أي محادثة ذكاء اصطناعي مجانًا.</p>
 <p><label>الأداة: </label><select id="aiProvider">
 <option value="openai">ChatGPT (OpenAI)</option>
@@ -160,7 +160,7 @@ tr{border-top:1px solid #1d2f4f}td,th{padding:10px 6px;text-align:start}
 <button data-i="analyze" onclick="askAI()">🔍 حلّل بالذكاء الاصطناعي</button>
 <button data-i="copyBtn" onclick="copyPrompt()">📋 نسخ التحليل لأي أداة</button>
 <div id="aiOut" style="margin-top:12px;white-space:pre-wrap"></div></div>
-<div class="card"><h3 style="margin-top:0" data-i="learn">🎓 تعلّم التداول خطوة بخطوة</h3>
+<div class="card" data-tab="learn"><h3 style="margin-top:0" data-i="learn">🎓 تعلّم التداول خطوة بخطوة</h3>
 <div class="tip"><b>1) ما السهم؟</b> حصة صغيرة في ملكية شركة. إذا نجحت الشركة ارتفع سعر سهمك.</div>
 <div class="tip"><b>2) اشترِ منخفضًا وبع مرتفعًا:</b> الربح = (سعر البيع − سعر الشراء) × الكمية.</div>
 <div class="tip"><b>3) نوّع محفظتك:</b> لا تضع كل رصيدك في سهم واحد؛ وزّعه على شركات وبلدان مختلفة.</div>
@@ -253,6 +253,8 @@ for(const l in I18N_EXT)Object.assign(I18N[l]||{},I18N_EXT[l]);
 
 const I18N_EXT2={"ar": {"pScreen": "اضغط على أي سهم لعرض رسمه البياني والتداول عليه. الأسعار تُحدّث تلقائيًا كل دقيقة من بيانات السوق الحقيقية (قد تتأخر قليلًا عن البث المباشر).", "pHalal": "كثير من المستثمرين يريدون الاستثمار بشرط ألا يخالف نشاط الشركة الشريعة: لا خمور، لا قمار، لا لحم خنزير، لا بنوك ربوية، ولا شركات تعتاش على الحروب وصناعة السلاح. هذا الفحص التعليمي يطبّق معايير مشهورة (مثل معايير AAOIFI): النشاط الأساسي حلال، والدخل المحرّم أقل من 5%، والديون الربوية أقل من 30% من القيمة السوقية.", "pFatwa": "⚠️ فحص تعليمي مبسّط وليس فتوى — تحقق دائمًا من مصدر شرعي موثوق قبل الاستثمار الحقيقي، ولا تنسَ تطهير الأرباح من أي نسبة دخل غير متوافق وزكاة الأسهم.", "pAuth": "سجّل بضغطة واحدة بجوجل أو بالإيميل، ومحفظتك هتتحفظ وتفتح معاك من أي جهاز، وتظهر في لوحة الصدارة.", "pSearch": "ابحث وصفِّ عبر كل البورصات دفعة واحدة، واضغط أي نتيجة للانتقال لبورصتها والتداول عليها.", "pCalc": "التطهير: تبرّع بنسبة الدخل غير المتوافق من أرباحك. الزكاة: 2.5% من قيمة محفظتك عند تمام الحول وبلوغ النصاب.", "pAI": "اربط أداتك المفضلة بمفتاح API الخاص بك (يُحفظ في متصفحك فقط ولا يصلنا أبدًا)، أو انسخ التحليل الجاهز والصقه في أي محادثة ذكاء اصطناعي مجانًا.", "pDisc": "لعبة تعليمية — الأسعار حقيقية من Yahoo Finance لكن التداول افتراضي بالكامل، ولا توجد أموال حقيقية. ليست نصيحة استثمارية.", "pHalalInfo": "فعّل الخيار لتصفية الشاشة، واضغط أي سهم لعرض تفاصيل فحصه الشرعي هنا.", "pSettings": "الإعدادات المتقدمة مخفية داخل أقسامها — افتحها عند الحاجة فقط"}, "en": {"pScreen": "Tap any stock to see its chart and trade it. Prices update every minute from real market data (may be slightly delayed).", "pHalal": "Many investors want to invest only if the company does not violate Sharia: no alcohol, gambling, pork, interest-based banks, or companies living off wars and weapons. This educational screening applies well-known criteria (such as AAOIFI): core activity halal, haram income under 5%, interest debt under 30% of market value.", "pFatwa": "⚠️ Simplified educational screening, not a fatwa — always verify with a trusted Sharia source before real investing, and remember profit purification and zakat on shares.", "pAuth": "Sign in with one tap via Google or email; your portfolio is saved, opens on any device, and appears on the leaderboard.", "pSearch": "Search and filter across all exchanges at once; tap any result to jump to its exchange and trade it.", "pCalc": "Purification: donate the non-compliant income share of your profit. Zakat: 2.5% of your portfolio value after a full lunar year above nisab.", "pAI": "Connect your favorite tool with your own API key (stored only in your browser, never reaches us), or copy the ready analysis and paste it into any AI chat for free.", "pDisc": "Educational game — prices are real from Yahoo Finance but trading is fully virtual, no real money. Not investment advice.", "pHalalInfo": "Enable the option to filter the board, and tap any stock to see its Sharia screening details here.", "pSettings": "Advanced settings are hidden inside their sections — open them only when needed"}, "fr": {"pScreen": "Touchez une action pour voir son graphique et la négocier. Les prix se mettent à jour chaque minute (léger délai possible).", "pHalal": "Beaucoup d’investisseurs veulent investir sans violer la charia : pas d’alcool, de jeux d’argent, de porc, de banques à intérêts, ni d’entreprises vivant des guerres et des armes. Ce filtrage éducatif applique des critères connus (AAOIFI) : activité principale halal, revenu haram < 5 %, dette à intérêts < 30 %.", "pFatwa": "⚠️ Filtrage éducatif simplifié, pas une fatwa — vérifiez toujours auprès d’une source fiable avant d’investir réellement.", "pAuth": "Connectez-vous en un clic via Google ou e-mail ; votre portefeuille est sauvegardé et apparaît au classement.", "pSearch": "Recherchez et filtrez sur toutes les bourses à la fois ; touchez un résultat pour y négocier.", "pCalc": "Purification : donnez la part de revenu non conforme. Zakat : 2,5 % de la valeur du portefeuille après une année lunaire.", "pAI": "Connectez votre outil avec votre clé API (stockée dans votre navigateur uniquement), ou copiez l’analyse dans n’importe quel chat IA gratuitement.", "pDisc": "Jeu éducatif — prix réels de Yahoo Finance, trading entièrement virtuel, sans argent réel. Pas un conseil en investissement.", "pHalalInfo": "Activez l’option pour filtrer, et touchez une action pour voir son filtrage charia.", "pSettings": "Les réglages avancés sont cachés dans leurs sections — ouvrez-les au besoin"}};
 for(const l in I18N)Object.assign(I18N[l],I18N_EXT2.en,I18N_EXT2[l]||{});
+
+Object.assign(I18N.ar,{gameTitle:'📈 لعبة البورصة',mainMenu:'القائمة الرئيسية'});Object.assign(I18N.en,{gameTitle:'📈 Stock Market Game',mainMenu:'Main menu'});Object.assign(I18N.fr,{gameTitle:'📈 Jeu de la Bourse',mainMenu:'Menu principal'});
 function applyLang(){const t=I18N[LANG]||I18N.ar;document.documentElement.lang=LANG;document.documentElement.dir=t.dir;
  document.querySelectorAll('[data-i]').forEach(e=>{if(t[e.dataset.i])e.textContent=t[e.dataset.i]});}
 
@@ -423,7 +425,7 @@ function showTab(t,btn){document.querySelectorAll('#mainMenu button').forEach(b=
  btn.classList.add('on');
  document.querySelectorAll('[data-tab]').forEach(el=>el.style.display=el.dataset.tab===t?'':'none');
  document.getElementById('mainMenu').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});}
-function assignTabs(){document.querySelectorAll('.card').forEach(c=>{const tx=c.textContent;
+function assignTabs(){document.querySelectorAll('.card').forEach(c=>{if(c.dataset.tab)return;const tx=c.textContent;
  if(tx.includes('البحث الموحّد'))c.dataset.tab='search';
  else if(tx.includes('الاستثمار الحلال —')||tx.includes('حاسبة تطهير'))c.dataset.tab='halal';
  else if(tx.includes('مساعد ذكاء اصطناعي'))c.dataset.tab='ai';
