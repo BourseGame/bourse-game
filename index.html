@@ -197,14 +197,14 @@ thead th{padding:4px 8px}
 </div>
 <script>
 const MARKETS={
-"🇺🇸 أمريكا (NASDAQ/NYSE)":{index:"^GSPC",indexName:"S&P 500",cur:"$",stocks:[["AAPL","آبل"],["MSFT","مايكروسوفت"],["NVDA","إنفيديا"],["AMZN","أمازون"],["TSLA","تسلا"],["META","ميتا"]]},
-"🇬🇧 بريطانيا (LSE)":{index:"^FTSE",indexName:"FTSE 100",cur:"£",stocks:[["HSBA.L","HSBC"],["BP.L","BP"],["SHEL.L","شل"],["AZN.L","أسترازينيكا"]]},
-"🇩🇪 ألمانيا (XETRA)":{index:"^GDAXI",indexName:"DAX",cur:"€",stocks:[["SAP.DE","SAP"],["SIE.DE","سيمنز"],["ALV.DE","أليانز"],["BMW.DE","BMW"]]},
-"🇫🇷 فرنسا (Euronext)":{index:"^FCHI",indexName:"CAC 40",cur:"€",stocks:[["MC.PA","LVMH"],["OR.PA","لوريال"],["TTE.PA","توتال"],["SAN.PA","سانوفي"]]},
-"🇯🇵 اليابان (TSE)":{index:"^N225",indexName:"Nikkei 225",cur:"¥",stocks:[["7203.T","تويوتا"],["6758.T","سوني"],["9984.T","سوفت بنك"]]},
-"🇸🇦 السعودية (تداول)":{index:"^TASI.SR",indexName:"تاسي",cur:"ر.س",stocks:[["2222.SR","أرامكو"],["1120.SR","الراجحي"],["7010.SR","STC"]]},
-"🇪🇬 مصر (EGX)":{index:"^CASE30",indexName:"EGX 30",cur:"ج.م",stocks:[["COMI.CA","التجاري الدولي"],["HRHO.CA","هيرميس"]]},
-"🇦🇪 الإمارات (DFM)":{index:"^DFMGI",indexName:"مؤشر دبي",cur:"د.إ",stocks:[["EMAAR.AE","إعمار"],["DIB.AE","دبي الإسلامي"]]},
+"🇺🇸 أمريكا (NASDAQ/NYSE)":{index:"^GSPC",indexName:"S&P 500",cur:"$",stocks:[["AAPL","آبل"],["MSFT","مايكروسوفت"],["NVDA","إنفيديا"],["AMZN","أمازون"],["TSLA","تسلا"],["META","ميتا"],["GOOGL","جوجل"],["NFLX","نتفليكس"],["AMD","AMD"],["INTC","إنتل"],["DIS","ديزني"],["NKE","نايكي"],["V","فيزا"],["JPM","جي بي مورغان"],["WMT","وولمارت"],["KO","كوكاكولا"],["PEP","بيبسي"],["XOM","إكسون موبيل"],["BA","بوينغ"],["PFE","فايزر"],["CRM","سيلزفورس"],["ORCL","أوراكل"],["ADBE","أدوبي"],["PYPL","باي بال"],["UBER","أوبر"],["ABNB","إير بي إن بي"]]},
+"🇬🇧 بريطانيا (LSE)":{index:"^FTSE",indexName:"FTSE 100",cur:"£",stocks:[["HSBA.L","HSBC"],["BP.L","BP"],["SHEL.L","شل"],["AZN.L","أسترازينيكا"],["ULVR.L","يونيليفر"],["GSK.L","GSK"],["RIO.L","ريو تينتو"],["VOD.L","فودافون"],["BARC.L","باركليز"],["LLOY.L","لويدز"]]},
+"🇩🇪 ألمانيا (XETRA)":{index:"^GDAXI",indexName:"DAX",cur:"€",stocks:[["SAP.DE","SAP"],["SIE.DE","سيمنز"],["ALV.DE","أليانز"],["BMW.DE","BMW"],["VOW3.DE","فولكس فاغن"],["MBG.DE","مرسيدس"],["DTE.DE","دويتشه تيليكوم"],["BAS.DE","BASF"],["ADS.DE","أديداس"],["DBK.DE","دويتشه بنك"]]},
+"🇫🇷 فرنسا (Euronext)":{index:"^FCHI",indexName:"CAC 40",cur:"€",stocks:[["MC.PA","LVMH"],["OR.PA","لوريال"],["TTE.PA","توتال"],["SAN.PA","سانوفي"],["AIR.PA","إيرباص"],["BNP.PA","BNP باريبا"],["SU.PA","شنايدر"],["AI.PA","إير ليكيد"],["RMS.PA","هيرميس"]]},
+"🇯🇵 اليابان (TSE)":{index:"^N225",indexName:"Nikkei 225",cur:"¥",stocks:[["7203.T","تويوتا"],["6758.T","سوني"],["9984.T","سوفت بنك"],["6861.T","كيينس"],["8306.T","ميتسوبيشي بنك"],["9432.T","NTT"],["7974.T","نينتندو"],["7267.T","هوندا"]]},
+"🇸🇦 السعودية (تداول)":{index:"^TASI.SR",indexName:"تاسي",cur:"ر.س",stocks:[["2222.SR","أرامكو"],["1120.SR","الراجحي"],["7010.SR","STC"],["1180.SR","الأهلي"],["2010.SR","سابك"],["4030.SR","البحري"],["1010.SR","الرياض"],["1150.SR","الإنماء"],["1211.SR","معادن"],["4190.SR","جرير"]]},
+"🇪🇬 مصر (EGX)":{index:"^CASE30",indexName:"EGX 30",cur:"ج.م",stocks:[["COMI.CA","التجاري الدولي"],["HRHO.CA","هيرميس"],["TMGH.CA","طلعت مصطفى"],["SWDY.CA","السويدي"],["ETEL.CA","المصرية للاتصالات"],["ORAS.CA","أوراسكوم"]]},
+"🇦🇪 الإمارات (DFM)":{index:"^DFMGI",indexName:"مؤشر دبي",cur:"د.إ",stocks:[["EMAAR.AE","إعمار"],["DIB.AE","دبي الإسلامي"],["EMIRATESNBD.AE","الإمارات دبي الوطني"],["DU.AE","دو"],["DEWA.AE","ديوا"],["SALIK.AE","سالك"]]},
 "🇨🇦 كندا (TSX)":{index:"^GSPTSE",indexName:"S&P/TSX",cur:"C$",stocks:[["SHOP.TO","شوبيفاي"],["RY.TO","رويال بنك"],["ENB.TO","إنبريدج"]]},
 "🇦🇺 أستراليا (ASX)":{index:"^AXJO",indexName:"S&P/ASX 200",cur:"A$",stocks:[["CBA.AX","كومنولث بنك"],["BHP.AX","BHP"],["CSL.AX","CSL"]]},
 "🇨🇭 سويسرا (SIX)":{index:"^SSMI",indexName:"SMI",cur:"CHF",stocks:[["NESN.SW","نستله"],["ROG.SW","روش"],["NOVN.SW","نوفارتس"]]},
