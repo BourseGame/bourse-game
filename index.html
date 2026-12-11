@@ -52,17 +52,43 @@ tr{border-top:1px solid #1d2f4f}td,th{padding:10px 6px;text-align:start}
 .tabs{display:none}
 .bigIcon{font-size:44px;color:var(--gold)}
 </style>
+
+<style>
+table{table-layout:fixed;font-size:15px}
+th{color:#9fb6d4;font-weight:600;font-size:13px;white-space:nowrap}
+td{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
+td:nth-child(1){width:34%}td:nth-child(2){width:18%;color:#9fb6d4;font-size:13px}
+td:nth-child(3){width:22%;font-weight:700}td:nth-child(4){width:17%;font-weight:700}td:nth-child(5){width:9%;text-align:center}
+tr.stock{cursor:pointer}tr.stock:hover{background:rgba(232,188,103,.06)}tr.sel{background:rgba(232,188,103,.10)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px;vertical-align:middle}
+.badgeTxt{font-size:12px}
+@media(max-width:560px){table{font-size:14px}td,th{padding:9px 3px}.badgeTxt{display:block;font-size:11px}}
+</style>
+
+<style>
+table{border-collapse:separate;border-spacing:0 8px}
+tbody tr.stock td{background:rgba(23,49,92,.45);border-top:1px solid #22385c;border-bottom:1px solid #22385c;padding:13px 8px}
+tbody tr.stock td:first-child{border-inline-start:1px solid #22385c;border-start-start-radius:14px;border-end-start-radius:14px}
+tbody tr.stock td:last-child{border-inline-end:1px solid #22385c;border-start-end-radius:14px;border-end-end-radius:14px}
+thead th{padding:4px 8px}
+</style>
 </head><body><div class="wrap">
-<header><div><h1>📈 لعبة البورصة</h1><div class="sub">أسعار حقيقية من الأسواق العالمية • رصيد افتراضي 1000$ • تعلّم بدون مخاطرة</div></div>
-<div><label data-i="country">البلد / البورصة: </label><select id="country"></select> <label data-i="lang">اللغة: </label><select id="lang"></select></div></header>
+<header class="card" style="background:linear-gradient(120deg,#0a2540 55%,#123a63);overflow:hidden;position:relative">
+<div style="display:flex;gap:16px;align-items:center">
+<img id="flagImg" src="https://flagcdn.com/w320/dz.png" alt="" style="width:150px;max-width:38%;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.5)">
+<div style="flex:1"><h1 data-i="gameTitle" style="margin:0;font-size:34px">📈 لعبة البورصة</h1>
+<div class="sub" style="color:#cfe0f2;margin:6px 0">أسعار حقيقية من 50 بورصة عالمية - رصيد افتراضي ألف دولار - 20 لغة</div>
+<div id="flagName" style="color:#e8bc67;font-weight:700"></div>
+<div style="margin-top:10px"><label data-i="country">البلد / البورصة: </label><select id="country"></select>
+<label data-i="lang">اللغة: </label><select id="lang"></select></div></div></div></header>
 <div class="wrap">
 <div class="grid">
-<div class="card"><div class="muted" data-i="cash">رصيدك النقدي</div><div class="big" id="cash">$1,000.00</div>
+<div class="card" style="display:flex;gap:14px;align-items:center"><div class="bigIcon">👛</div><div><div class="muted" data-i="cash">رصيدك النقدي</div><div class="big" id="cash">$1,000.00</div>
 <div class="muted"><span data-i="total">قيمة المحفظة الكلية</span>: <b id="total">$1,000.00</b> • <span data-i="pl">الربح/الخسارة</span>: <b id="pl">$0.00</b></div>
-<button onclick="resetGame()" data-i="reset">🔄 إعادة البدء بـ 1000$</button></div>
-<div class="card"><div class="muted" data-i="index">مؤشر السوق المختار</div><div class="big" id="indexName">—</div>
+<button onclick="resetGame()" data-i="reset">🔄 إعادة البدء بـ 1000$</button></div></div>
+<div class="card" style="display:flex;gap:14px;align-items:center;background:linear-gradient(160deg,#0d2f2a,#0d1a30)"><div class="bigIcon">📊</div><div><div class="muted" data-i="index">مؤشر السوق المختار</div><div class="big" id="indexName">—</div>
 <div id="indexVal" class="muted">جاري جلب الأسعار الحقيقية…</div>
-<div class="muted" id="updated"></div></div>
+<div class="muted" id="updated"></div></div></div>
 </div>
 
 
@@ -278,7 +304,7 @@ async function refresh(){
  const idx=await quote(M.index);
  if(idx){const ch=(idx.price-idx.prev)/idx.prev*100;
   $('indexVal').innerHTML=`${idx.price.toLocaleString(undefined,{maximumFractionDigits:2})} <span class="${ch>=0?'up':'down'}">${ch>=0?'▲':'▼'} ${Math.abs(ch).toFixed(2)}%</span>`;}
- for(const [sym,name] of M.stocks){const q=await quote(sym);if(q){prices[sym]=q;history[sym]=q.closes;}}
+ await Promise.all(M.stocks.map(async([sym])=>{const q=await quote(sym);if(q){prices[sym]=q;history[sym]=q.closes;}}));
  $('updated').textContent='آخر تحديث: '+new Date().toLocaleTimeString('ar');
  render();
 }
@@ -341,7 +367,7 @@ META:['mix','تواصل اجتماعي — إعلانات لمنتجات محر�
 '7010.SR':['ok','اتصالات — نشاط حلال'],
 'COMI.CA':['no','بنك تقليدي — فوائد ربوية'],'HRHO.CA':['no','خدمات مالية تقليدية — فوائد ربوية'],
 'EMAAR.AE':['mix','عقارات — تمويل وديون تحتاج فحصًا'],'DIB.AE':['ok','دبي الإسلامي — بنك إسلامي']};
-const HALAL_BADGE={ok:'<span style="color:#2ecc71">🟢 متوافق</span>',mix:'<span style="color:#e8bc67">🟡 مختلف فيه</span>',no:'<span style="color:#ff5c5c">🔴 غير متوافق</span>'};
+const HALAL_BADGE={ok:'<span class="dot" style="background:#2ecc71"></span><span class="badgeTxt" style="color:#2ecc71">متوافق</span>',mix:'<span class="dot" style="background:#e8bc67"></span><span class="badgeTxt" style="color:#e8bc67">مختلف فيه</span>',no:'<span class="dot" style="background:#ff5c5c"></span><span class="badgeTxt" style="color:#ff5c5c">غير متوافق</span>'};
 $('halalOnly').onchange=render;
 
 
