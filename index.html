@@ -77,7 +77,7 @@ thead th{padding:4px 8px}
 <div style="display:flex;gap:16px;align-items:center">
 <img id="flagImg" src="https://flagcdn.com/w320/dz.png" alt="" style="width:150px;max-width:38%;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.5)">
 <div style="flex:1"><h1 data-i="gameTitle" style="margin:0;font-size:34px">📈 لعبة البورصة</h1>
-<div class="sub" style="color:#cfe0f2;margin:6px 0">أسعار حقيقية من 50 بورصة عالمية - رصيد افتراضي ألف دولار - 20 لغة</div>
+<div class="sub" data-i="subtitle" style="color:#cfe0f2;margin:6px 0">أسعار حقيقية من 50 بورصة عالمية - رصيد افتراضي ألف دولار - 20 لغة</div>
 <div id="flagName" style="color:#e8bc67;font-weight:700"></div>
 <div style="margin-top:10px"><label data-i="country">البلد / البورصة: </label><select id="country"></select>
 <label data-i="lang">اللغة: </label><select id="lang"></select></div></div></div></header>
@@ -251,7 +251,7 @@ const MARKETS={
 };
 
 const I18N={
-ar:{dir:'rtl',name:'العربية',country:'البلد / البورصة: ',lang:'اللغة: ',cash:'رصيدك النقدي',total:'قيمة المحفظة الكلية',pl:'الربح/الخسارة',reset:'🔄 إعادة البدء بـ 1000$',index:'مؤشر السوق المختار',screen:'شاشة الأسعار الحقيقية',company:'الشركة',symbol:'الرمز',price:'السعر',today:'تغير اليوم',own:'أملك',chart:'الرسم البياني',trade:'التداول',qty:'الكمية: ',buy:'شراء',sell:'بيع',portfolio:'محفظتي',empty:'لا أسهم بعد — اشترِ أول سهم لك!',learn:'🎓 تعلّم التداول خطوة بخطوة'},
+ar:{dir:'rtl',name:'العربية',country:'البلد / البورصة: ',lang:'اللغة: ',cash:'رصيدك النقدي',total:'قيمة المحفظة الكلية',pl:'الربح/الخسارة',reset:'🔄 إعادة البدء بـ 1000$',index:'مؤشر السوق المختار',screen:'شاشة الأسعار الحقيقية',company:'الشركة',symbol:'الرمز',price:'السعر',today:'تغير اليوم',own:'أملك',chart:'الرسم البياني',trade:'التداول',qty:'الكمية: ',buy:'شراء',sell:'بيع',portfolio:'محفظتي',empty:(LANG==='ar'?'لا أسهم بعد — اشترِ أول سهم لك!':'No shares yet — buy your first!'),learn:'🎓 تعلّم التداول خطوة بخطوة'},
 en:{dir:'ltr',name:'English',country:'Country / Exchange: ',lang:'Language: ',cash:'Your cash',total:'Total portfolio',pl:'Profit/Loss',reset:'🔄 Restart with $1000',index:'Selected market index',screen:'Real price board',company:'Company',symbol:'Symbol',price:'Price',today:'Today',own:'Owned',chart:'Chart',trade:'Trading',qty:'Quantity: ',buy:'Buy',sell:'Sell',portfolio:'My portfolio',empty:'No shares yet — buy your first!',learn:'🎓 Learn trading step by step'},
 fr:{dir:'ltr',name:'Français',country:'Pays / Bourse : ',lang:'Langue : ',cash:'Votre argent',total:'Portefeuille total',pl:'Gain/Perte',reset:'🔄 Recommencer avec 1000$',index:'Indice du marché',screen:'Cours réels',company:'Société',symbol:'Symbole',price:'Prix',today:"Aujourd'hui",own:'Détenu',chart:'Graphique',trade:'Trading',qty:'Quantité : ',buy:'Acheter',sell:'Vendre',portfolio:'Mon portefeuille',empty:'Aucune action — achetez la première !',learn:'🎓 Apprendre le trading pas à pas'},
 es:{dir:'ltr',name:'Español',country:'País / Bolsa: ',lang:'Idioma: ',cash:'Tu efectivo',total:'Cartera total',pl:'Ganancia/Pérdida',reset:'🔄 Reiniciar con $1000',index:'Índice del mercado',screen:'Precios reales',company:'Empresa',symbol:'Símbolo',price:'Precio',today:'Hoy',own:'Tengo',chart:'Gráfico',trade:'Operar',qty:'Cantidad: ',buy:'Comprar',sell:'Vender',portfolio:'Mi cartera',empty:'Sin acciones aún — ¡compra la primera!',learn:'🎓 Aprende trading paso a paso'},
@@ -281,6 +281,8 @@ const I18N_EXT2={"ar": {"pScreen": "اضغط على أي سهم لعرض رسم�
 for(const l in I18N)Object.assign(I18N[l],I18N_EXT2.en,I18N_EXT2[l]||{});
 
 Object.assign(I18N.ar,{gameTitle:'📈 لعبة البورصة',mainMenu:'القائمة الرئيسية'});Object.assign(I18N.en,{gameTitle:'📈 Stock Market Game',mainMenu:'Main menu'});Object.assign(I18N.fr,{gameTitle:'📈 Jeu de la Bourse',mainMenu:'Menu principal'});
+
+Object.assign(I18N.ar,{subtitle:'أسعار حقيقية من 50 بورصة عالمية - رصيد افتراضي ألف دولار - 20 لغة'});Object.assign(I18N.en,{subtitle:'Real prices from 50 world exchanges - $1,000 virtual balance - 20 languages'});Object.assign(I18N.fr,{subtitle:'Prix réels de 50 bourses mondiales - solde virtuel 1 000 $ - 20 langues'});
 function applyLang(){const t=I18N[LANG]||I18N.ar;document.documentElement.lang=LANG;document.documentElement.dir=t.dir;
  document.querySelectorAll('[data-i]').forEach(e=>{if(t[e.dataset.i])e.textContent=t[e.dataset.i]});}
 
@@ -305,7 +307,7 @@ async function refresh(){
  if(idx){const ch=(idx.price-idx.prev)/idx.prev*100;
   $('indexVal').innerHTML=`${idx.price.toLocaleString(undefined,{maximumFractionDigits:2})} <span class="${ch>=0?'up':'down'}">${ch>=0?'▲':'▼'} ${Math.abs(ch).toFixed(2)}%</span>`;}
  await Promise.all(M.stocks.map(async([sym])=>{const q=await quote(sym);if(q){prices[sym]=q;history[sym]=q.closes;}}));
- $('updated').textContent='آخر تحديث: '+new Date().toLocaleTimeString('ar');
+ $('updated').textContent=(LANG==='ar'?'آخر تحديث: ':'Updated: ')+new Date().toLocaleTimeString(LANG);try{localStorage.setItem('bourseCache',JSON.stringify({p:prices,h:history}));}catch(e){}
  render();
 }
 function fmt(n){return MARKETS[country].cur+n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
@@ -315,17 +317,17 @@ function render(){
   tr.className='stock'+(selected===sym?' sel':'');tr.onclick=()=>{selected=sym;const hh=HALAL[sym];if(hh)$('halalInfo').innerHTML=`<b>${name} (${sym})</b> — ${HALAL_BADGE[hh[0]]}<br>${hh[1]}`;render()};
   if(q){const ch=(q.price-q.prev)/q.prev*100;
    tr.innerHTML=`<td>${name} ${HALAL_BADGE[(HALAL[sym]||['mix'])[0]]}</td><td>${sym}</td><td><b>${fmt(q.price)}</b></td><td class="${ch>=0?'up':'down'}">${ch>=0?'▲':'▼'} ${Math.abs(ch).toFixed(2)}%</td><td>${state.hold[sym]||0}</td>`;}
-  else tr.innerHTML=`<td>${name} ${HALAL_BADGE[(HALAL[sym]||['mix'])[0]]}</td><td>${sym}</td><td colspan="3" class="muted">جاري التحميل…</td>`;
+  else tr.innerHTML=`<td>${name} ${HALAL_BADGE[(HALAL[sym]||['mix'])[0]]}</td><td>${sym}</td><td colspan="3" class="muted">…</td>`;
   tb.appendChild(tr);}
  let holdings=0,ph='';
  for(const sym in state.hold){if(state.hold[sym]>0&&prices[sym]){const v=state.hold[sym]*prices[sym].price;holdings+=v;
   ph+=`<div>${sym}: ${state.hold[sym]} سهم = <b>${fmt(v)}</b></div>`;}}
- $('portfolio').innerHTML=ph||'لا أسهم بعد — اشترِ أول سهم لك!';
+ $('portfolio').innerHTML=ph||(LANG==='ar'?'لا أسهم بعد — اشترِ أول سهم لك!':'No shares yet — buy your first!');
  $('cash').textContent='$'+state.cash.toLocaleString(undefined,{minimumFractionDigits:2});
  const tot=state.cash+holdings;$('total').textContent='$'+tot.toLocaleString(undefined,{minimumFractionDigits:2});
  const pl=tot-1000;$('pl').innerHTML=`<span class="${pl>=0?'up':'down'}">${pl>=0?'+':''}$${pl.toFixed(2)}</span>`;
- if(selected&&prices[selected]){$('chartTitle').textContent='الرسم البياني — '+selected+' ('+fmt(prices[selected].price)+')';
-  $('tradeInfo').textContent=`السهم المختار: ${selected} بسعر ${fmt(prices[selected].price)} — تملك ${state.hold[selected]||0} سهم.`;
+ if(selected&&prices[selected]){$('chartTitle').textContent=(LANG==='ar'?'الرسم البياني — ':'Chart — ')+selected+' ('+fmt(prices[selected].price)+')';
+  $('tradeInfo').textContent=(LANG==='ar'?`السهم المختار: ${selected} بسعر ${fmt(prices[selected].price)} — تملك ${state.hold[selected]||0} سهم.`:`Selected: ${selected} at ${fmt(prices[selected].price)} — you own ${state.hold[selected]||0} shares.`);
   draw(history[selected]||[]);}
 }
 function draw(data){const c=$('chart'),x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);
