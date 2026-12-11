@@ -57,10 +57,10 @@ tr{border-top:1px solid #1d2f4f}td,th{padding:10px 6px;text-align:start}
 <div><label data-i="country">البلد / البورصة: </label><select id="country"></select> <label data-i="lang">اللغة: </label><select id="lang"></select></div></header>
 <div class="wrap">
 <div class="grid">
-<div class="card" data-tab="search"><div class="muted" data-i="cash">رصيدك النقدي</div><div class="big" id="cash">$1,000.00</div>
+<div class="card"><div class="muted" data-i="cash">رصيدك النقدي</div><div class="big" id="cash">$1,000.00</div>
 <div class="muted"><span data-i="total">قيمة المحفظة الكلية</span>: <b id="total">$1,000.00</b> • <span data-i="pl">الربح/الخسارة</span>: <b id="pl">$0.00</b></div>
 <button onclick="resetGame()" data-i="reset">🔄 إعادة البدء بـ 1000$</button></div>
-<div class="card" data-tab="account"><div class="muted" data-i="index">مؤشر السوق المختار</div><div class="big" id="indexName">—</div>
+<div class="card"><div class="muted" data-i="index">مؤشر السوق المختار</div><div class="big" id="indexName">—</div>
 <div id="indexVal" class="muted">جاري جلب الأسعار الحقيقية…</div>
 <div class="muted" id="updated"></div></div>
 </div>
@@ -114,7 +114,7 @@ tr{border-top:1px solid #1d2f4f}td,th{padding:10px 6px;text-align:start}
 <p class="muted" data-i="pFatwa">⚠️ فحص تعليمي مبسّط وليس فتوى — تحقق دائمًا من مصدر شرعي موثوق قبل الاستثمار الحقيقي، ولا تنسَ تطهير الأرباح من أي نسبة دخل غير متوافق وزكاة الأسهم.</p></div>
 
 
-<div class="card"><h3 style="margin-top:0" data-i="accountTitle">👤 حسابي</h3>
+<div class="card" data-tab="account"><h3 style="margin-top:0" data-i="accountTitle">👤 حسابي</h3>
 <div id="authBox">
 <p class="muted" data-i="pAuth">سجّل بضغطة واحدة بجوجل أو بالإيميل، ومحفظتك هتتحفظ وتفتح معاك من أي جهاز، وتظهر في لوحة الصدارة.</p>
 <button data-i="google" onclick="signInGoogle()">🔵 الدخول بجوجل</button>
@@ -125,7 +125,7 @@ tr{border-top:1px solid #1d2f4f}td,th{padding:10px 6px;text-align:start}
 <button data-i="logout" onclick="signOut()">تسجيل الخروج</button></div>
 <h4 data-i="board">🏆 لوحة الصدارة</h4><div id="leaderboard" class="muted">تظهر هنا أفضل المحافظ بعد ربط الحسابات.</div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<div class="card"><h3 style="margin-top:0" data-i="searchTitle">🔎 البحث الموحّد في جميع بورصات العالم</h3>
+<div class="card" data-tab="search"><h3 style="margin-top:0" data-i="searchTitle">🔎 البحث الموحّد في جميع بورصات العالم</h3>
 <p class="muted" data-i="pSearch">ابحث وصفِّ عبر كل البورصات دفعة واحدة، واضغط أي نتيجة للانتقال لبورصتها والتداول عليها.</p>
 <p><input id="searchQ" placeholder="ابحث باسم الشركة أو الرمز… مثال: آبل أو AAPL" style="width:100%"></p>
 <p><select id="fCountry"><option value="">كل البلدان</option></select>
