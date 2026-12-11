@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لعبة البورصة — تعلّم التداول بأرقام حقيقية</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Segoe UI',Tahoma,sans-serif;background:#0b1220;color:#e8eef7}
+header{padding:16px 20px;background:linear-gradient(135deg,#0a2540,#123a63);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+h1{margin:0;font-size:22px}.sub{color:#9fb6d4;font-size:13px}
+.wrap{max-width:1100px;margin:auto;padding:16px}
+.card{background:#111c30;border:1px solid #22385c;border-radius:14px;padding:16px;margin-bottom:14px}
+select,button,input{background:#0d1830;color:#e8eef7;border:1px solid #2c4a7c;border-radius:10px;padding:9px 12px;font-size:15px}
+button{cursor:pointer}button:hover{background:#17315c}.buy{background:#0d5c34;border-color:#128a4c}.sell{background:#7c1d1d;border-color:#a52a2a}
+table{width:100%;border-collapse:collapse}th,td{padding:10px 8px;text-align:right;border-bottom:1px solid #1d2f4f}
+tr.stock{cursor:pointer}tr.stock:hover{background:#16263f}tr.sel{background:#1a3157}
+.up{color:#2ecc71}.down{color:#ff5c5c}.muted{color:#9fb6d4;font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.big{font-size:26px;font-weight:700}canvas{width:100%;height:220px;background:#0d1830;border-radius:10px}
+.tip{border-right:4px solid #e8bc67;padding:8px 12px;background:#16263f;border-radius:8px;margin:8px 0}
+</style></head><body>
+<header><div><h1>📈 لعبة البورصة</h1><div class="sub">أسعار حقيقية من الأسواق العالمية • رصيد افتراضي 1000$ • تعلّم بدون مخاطرة</div></div>
+<div><label data-i="country">البلد / البورصة: </label><select id="country"></select> <label data-i="lang">اللغة: </label><select id="lang"></select></div></header>
+<div class="wrap">
+<div class="grid">
+<div class="card"><div class="muted" data-i="cash">رصيدك النقدي</div><div class="big" id="cash">$1,000.00</div>
+<div class="muted"><span data-i="total">قيمة المحفظة الكلية</span>: <b id="total">$1,000.00</b> • <span data-i="pl">الربح/الخسارة</span>: <b id="pl">$0.00</b></div>
+<button onclick="resetGame()" data-i="reset">🔄 إعادة البدء بـ 1000$</button></div>
+<div class="card"><div class="muted" data-i="index">مؤشر السوق المختار</div><div class="big" id="indexName">—</div>
+<div id="indexVal" class="muted">جاري جلب الأسعار الحقيقية…</div>
+<div class="muted" id="updated"></div></div>
+</div>
+<div class="card"><h3 style="margin-top:0" data-i="screen">شاشة الأسعار الحقيقية</h3>
+<table><thead><tr><th data-i="company">الشركة</th><th data-i="symbol">الرمز</th><th data-i="price">السعر</th><th data-i="today">تغير اليوم</th><th data-i="own">أملك</th></tr></thead>
+<tbody id="rows"></tbody></table>
+<p class="muted">اضغط على أي سهم لعرض رسمه البياني والتداول عليه. الأسعار تُحدّث تلقائيًا كل دقيقة من بيانات السوق الحقيقية (قد تتأخر قليلًا عن البث المباشر).</p></div>
+<div class="grid">
+<div class="card"><h3 style="margin-top:0" id="chartTitle" data-i="chart">الرسم البياني</h3><canvas id="chart" width="520" height="220"></canvas></div>
+<div class="card"><h3 style="margin-top:0" data-i="trade">التداول</h3>
+<div id="tradeInfo" class="muted">اختر سهمًا من الشاشة أولًا.</div>
+<p><label data-i="qty">الكمية: </label><input id="qty" type="number" value="1" min="1" style="width:90px"></p>
+<button class="buy" onclick="trade(1)" data-i="buy">شراء</button>
+<button class="sell" onclick="trade(-1)" data-i="sell">بيع</button>
+<div id="msg" style="margin-top:10px"></div>
+<h4 data-i="portfolio">محفظتي</h4><div id="portfolio" class="muted">لا أسهم بعد — اشترِ أول سهم لك!</div></div>
+</div>
+
+
+<div class="card"><h3 style="margin-top:0">🕌 الاستثمار الحلال — فحص شرعي للأسهم</h3>
+<p class="muted">كثير من المستثمرين يريدون الاستثمار بشرط ألا يخالف نشاط الشركة الشريعة: لا خمور، لا قمار، لا لحم خنزير، لا بنوك ربوية، ولا شركات تعتاش على الحروب وصناعة السلاح. هذا الفحص التعليمي يطبّق معايير مشهورة (مثل معايير AAOIFI): النشاط الأساسي حلال، والدخل المحرّم أقل من 5%، والديون الربوية أقل من 30% من القيمة السوقية.</p>
+<p><label><input type="checkbox" id="halalOnly"> إظهار الأسهم المتوافقة شرعيًا فقط</label></p>
+<div id="halalInfo" class="muted">فعّل الخيار لتصفية الشاشة، واضغط أي سهم لعرض تفاصيل فحصه الشرعي هنا.</div>
+<p class="muted">⚠️ فحص تعليمي مبسّط وليس فتوى — تحقق دائمًا من مصدر شرعي موثوق قبل الاستثمار الحقيقي، ولا تنسَ تطهير الأرباح من أي نسبة دخل غير متوافق وزكاة الأسهم.</p></div>
+
+<div class="card"><h3 style="margin-top:0">🔎 البحث الموحّد في جميع بورصات العالم</h3>
+<p class="muted">ابحث وصفِّ عبر كل البورصات دفعة واحدة، واضغط أي نتيجة للانتقال لبورصتها والتداول عليها.</p>
+<p><input id="searchQ" placeholder="ابحث باسم الشركة أو الرمز… مثال: آبل أو AAPL" style="width:100%"></p>
+<p><select id="fCountry"><option value="">كل البلدان</option></select>
+<select id="fHalal"><option value="">الحالة الشرعية: الكل</option><option value="ok">🟢 متوافق فقط</option><option value="mix">🟡 مختلف فيه</option><option value="no">🔴 غير متوافق</option></select>
+<select id="fDir"><option value="">اتجاه اليوم: الكل</option><option value="up">صاعد ▲</option><option value="down">هابط ▼</option></select>
+<input id="fMax" type="number" placeholder="أقصى سعر" style="width:110px">
+<button onclick="unifiedSearch()">بحث</button></p>
+<div id="searchOut" class="muted">نتائج البحث ستظهر هنا.</div></div>
+<div class="card"><h3 style="margin-top:0">🧮 حاسبة تطهير الأرباح وزكاة الأسهم</h3>
+<p class="muted">التطهير: تبرّع بنسبة الدخل غير المتوافق من أرباحك. الزكاة: 2.5% من قيمة محفظتك عند تمام الحول وبلوغ النصاب.</p>
+<p><label>نسبة الدخل غير المتوافق %: </label><input id="purPct" type="number" value="2" min="0" max="100" style="width:80px">
+<button onclick="calcPurify()">احسب</button></p>
+<div id="purOut" class="muted"></div>
+<h4>🌙 محفظة حلال نموذجية للمقارنة</h4>
+<div id="halalModel" class="muted">سلة متساوية من الأسهم الخضراء في السوق المختار — قارن أداءها اليوم بمحفظتك.</div></div>
+<div class="card"><h3 style="margin-top:0">🤖 مساعد ذكاء اصطناعي لتحليل السوق</h3>
+<p class="muted">اربط أداتك المفضلة بمفتاح API الخاص بك (يُحفظ في متصفحك فقط ولا يصلنا أبدًا)، أو انسخ التحليل الجاهز والصقه في أي محادثة ذكاء اصطناعي مجانًا.</p>
+<p><label>الأداة: </label><select id="aiProvider">
+<option value="openai">ChatGPT (OpenAI)</option>
+<option value="gemini">Gemini (Google)</option>
+<option value="claude">Claude (Anthropic)</option>
+<option value="custom">Muse / أي أداة أخرى (رابط مخصص)</option>
+</select></p>
+<p><input id="aiKey" type="password" placeholder="مفتاح API الخاص بك" style="width:100%"></p>
+<p id="customRow" style="display:none"><input id="aiUrl" placeholder="رابط API متوافق مع OpenAI (https://.../v1/chat/completions)" style="width:100%"></p>
+<p><input id="aiQ" placeholder="سؤالك: مثال — حلّل سهم آبل اليوم، هل أشتري؟" style="width:100%"></p>
+<button onclick="askAI()">🔍 حلّل بالذكاء الاصطناعي</button>
+<button onclick="copyPrompt()">📋 نسخ التحليل لأي أداة</button>
+<div id="aiOut" style="margin-top:12px;white-space:pre-wrap"></div></div>
+<div class="card"><h3 style="margin-top:0" data-i="learn">🎓 تعلّم التداول خطوة بخطوة</h3>
+<div class="tip"><b>1) ما السهم؟</b> حصة صغيرة في ملكية شركة. إذا نجحت الشركة ارتفع سعر سهمك.</div>
+<div class="tip"><b>2) اشترِ منخفضًا وبع مرتفعًا:</b> الربح = (سعر البيع − سعر الشراء) × الكمية.</div>
+<div class="tip"><b>3) نوّع محفظتك:</b> لا تضع كل رصيدك في سهم واحد؛ وزّعه على شركات وبلدان مختلفة.</div>
+<div class="tip"><b>4) راقب المؤشر:</b> مؤشر السوق (مثل S&amp;P 500) يخبرك باتجاه السوق كله قبل اختيار سهم.</div>
+<div class="tip"><b>5) الصبر:</b> التداول الحقيقي استثمار طويل الأجل، لا مقامرة يومية. جرّب هنا أولًا بأموال افتراضية.</div>
+</div>
+<p class="muted">لعبة تعليمية — الأسعار حقيقية من Yahoo Finance لكن التداول افتراضي بالكامل، ولا توجد أموال حقيقية. ليست نصيحة استثمارية.</p>
+</div>
+<script>
+const MARKETS={
+"🇺🇸 أمريكا (NASDAQ/NYSE)":{index:"^GSPC",indexName:"S&P 500",cur:"$",stocks:[["AAPL","آبل"],["MSFT","مايكروسوفت"],["NVDA","إنفيديا"],["AMZN","أمازون"],["TSLA","تسلا"],["META","ميتا"]]},
+"🇬🇧 بريطانيا (LSE)":{index:"^FTSE",indexName:"FTSE 100",cur:"£",stocks:[["HSBA.L","HSBC"],["BP.L","BP"],["SHEL.L","شل"],["AZN.L","أسترازينيكا"]]},
+"🇩🇪 ألمانيا (XETRA)":{index:"^GDAXI",indexName:"DAX",cur:"€",stocks:[["SAP.DE","SAP"],["SIE.DE","سيمنز"],["ALV.DE","أليانز"],["BMW.DE","BMW"]]},
+"🇫🇷 فرنسا (Euronext)":{index:"^FCHI",indexName:"CAC 40",cur:"€",stocks:[["MC.PA","LVMH"],["OR.PA","لوريال"],["TTE.PA","توتال"],["SAN.PA","سانوفي"]]},
+"🇯🇵 اليابان (TSE)":{index:"^N225",indexName:"Nikkei 225",cur:"¥",stocks:[["7203.T","تويوتا"],["6758.T","سوني"],["9984.T","سوفت بنك"]]},
+"🇸🇦 السعودية (تداول)":{index:"^TASI.SR",indexName:"تاسي",cur:"ر.س",stocks:[["2222.SR","أرامكو"],["1120.SR","الراجحي"],["7010.SR","STC"]]},
+"🇪🇬 مصر (EGX)":{index:"^CASE30",indexName:"EGX 30",cur:"ج.م",stocks:[["COMI.CA","التجاري الدولي"],["HRHO.CA","هيرميس"]]},
+"🇦🇪 الإمارات (DFM)":{index:"^DFMGI",indexName:"مؤشر دبي",cur:"د.إ",stocks:[["EMAAR.AE","إعمار"],["DIB.AE","دبي الإسلامي"]]},
+"🇨🇦 كندا (TSX)":{index:"^GSPTSE",indexName:"S&P/TSX",cur:"C$",stocks:[["SHOP.TO","شوبيفاي"],["RY.TO","رويال بنك"],["ENB.TO","إنبريدج"]]},
+"🇦🇺 أستراليا (ASX)":{index:"^AXJO",indexName:"S&P/ASX 200",cur:"A$",stocks:[["CBA.AX","كومنولث بنك"],["BHP.AX","BHP"],["CSL.AX","CSL"]]},
+"🇨🇭 سويسرا (SIX)":{index:"^SSMI",indexName:"SMI",cur:"CHF",stocks:[["NESN.SW","نستله"],["ROG.SW","روش"],["NOVN.SW","نوفارتس"]]},
+"🇪🇸 إسبانيا (BME)":{index:"^IBEX",indexName:"IBEX 35",cur:"€",stocks:[["SAN.MC","سانتاندر"],["IBE.MC","إيبردرولا"],["ITX.MC","إنديتكس"]]},
+"🇳🇱 هولندا (Euronext)":{index:"^AEX",indexName:"AEX",cur:"€",stocks:[["ASML.AS","ASML"],["UNA.AS","يونيليفر"],["INGA.AS","ING"]]},
+"🇸🇪 السويد (Nasdaq Stockholm)":{index:"^OMX",indexName:"OMX Stockholm",cur:"kr",stocks:[["ERIC-B.ST","إريكسون"],["VOLV-B.ST","فولفو"],["HM-B.ST","H&M"]]},
+"🇳🇴 النرويج (Oslo)":{index:"^OSEAX",indexName:"Oslo Børs",cur:"kr",stocks:[["EQNR.OL","إكوينور"],["DNB.OL","DNB"]]},
+"🇩🇰 الدنمارك (Nasdaq Copenhagen)":{index:"^OMXC25",indexName:"OMXC25",cur:"kr",stocks:[["NOVO-B.CO","نوفو نورديسك"],["MAERSK-B.CO","ميرسك"]]},
+"🇧🇪 بلجيكا (Euronext)":{index:"^BFX",indexName:"BEL 20",cur:"€",stocks:[["ABI.BR","AB InBev"],["KBC.BR","KBC"]]},
+"🇦🇹 النمسا (Vienna)":{index:"^ATX",indexName:"ATX",cur:"€",stocks:[["EBS.VI","إرسته بنك"],["OMV.VI","OMV"]]},
+"🇵🇱 بولندا (GPW)":{index:"^WIG20",indexName:"WIG20",cur:"zł",stocks:[["PKO.WA","PKO بنك"],["CDR.WA","CD Projekt"]]},
+"🇹🇷 تركيا (Borsa Istanbul)":{index:"XU100.IS",indexName:"BIST 100",cur:"₺",stocks:[["THYAO.IS","الخطوط التركية"],["AKBNK.IS","أك بنك"],["ASELS.IS","أسيلسان"]]},
+"🇮🇳 الهند (NSE)":{index:"^NSEI",indexName:"NIFTY 50",cur:"₹",stocks:[["RELIANCE.NS","ريلاينس"],["TCS.NS","TCS"],["INFY.NS","إنفوسيس"]]},
+"🇭🇰 هونغ كونغ (HKEX)":{index:"^HSI",indexName:"Hang Seng",cur:"HK$",stocks:[["0700.HK","تينسنت"],["9988.HK","علي بابا"],["0005.HK","HSBC"]]},
+"🇨🇳 الصين (Shanghai)":{index:"000001.SS",indexName:"SSE Composite",cur:"¥",stocks:[["601398.SS","ICBC"],["600519.SS","موتاي"]]},
+"🇸🇬 سنغافورة (SGX)":{index:"^STI",indexName:"STI",cur:"S$",stocks:[["D05.SI","DBS"],["O39.SI","OCBC"]]},
+"🇰🇷 كوريا الجنوبية (KRX)":{index:"^KS11",indexName:"KOSPI",cur:"₩",stocks:[["005930.KS","سامسونغ"],["000660.KS","SK هاينكس"]]},
+"🇹🇼 تايوان (TWSE)":{index:"^TWII",indexName:"TAIEX",cur:"NT$",stocks:[["2330.TW","TSMC"],["2317.TW","فوكسكون"]]},
+"🇮🇩 إندونيسيا (IDX)":{index:"^JKSE",indexName:"IDX Composite",cur:"Rp",stocks:[["BBCA.JK","BCA"],["TLKM.JK","تيلكوم"]]},
+"🇲🇾 ماليزيا (Bursa)":{index:"^KLSE",indexName:"FTSE Bursa KLCI",cur:"RM",stocks:[["1155.KL","ماي بنك"],["5347.KL","تيناغا"]]},
+"🇹🇭 تايلاند (SET)":{index:"^SET.BK",indexName:"SET",cur:"฿",stocks:[["PTT.BK","PTT"],["AOT.BK","مطارات تايلاند"]]},
+"🇧🇷 البرازيل (B3)":{index:"^BVSP",indexName:"Ibovespa",cur:"R$",stocks:[["PETR4.SA","بتروبراس"],["VALE3.SA","فالي"]]},
+"🇲🇽 المكسيك (BMV)":{index:"^MXX",indexName:"IPC",cur:"MX$",stocks:[["AMXL.MX","أمريكا موفيل"],["WALMEX.MX","وولمارت المكسيك"]]},
+"🇿🇦 جنوب أفريقيا (JSE)":{index:"^J200.JO",indexName:"JSE Top 40",cur:"R",stocks:[["NPN.JO","ناسبرز"],["MTN.JO","MTN"]]},
+"🇶🇦 قطر (QSE)":{index:"^QSI",indexName:"مؤشر قطر",cur:"ر.ق",stocks:[["QNBK.QA","QNB"],["IQCD.QA","صناعات قطر"]]},
+"🇰🇼 الكويت (Boursa Kuwait)":{index:"^BKP",indexName:"مؤشر الكويت",cur:"د.ك",stocks:[["NBK.KW","الوطني"],["ZAIN.KW","زين"]]},
+"🇧🇭 البحرين (BHB)":{index:"^BAX",indexName:"مؤشر البحرين",cur:"د.ب",stocks:[["NBB.BH","الوطني البحرين"]]},
+"🇴🇲 عُمان (MSX)":{index:"^MSM",indexName:"مؤشر مسقط",cur:"ر.ع",stocks:[["BKMB.OM","بنك مسقط"]]},
+"🇯🇴 الأردن (ASE)":{index:"^ASE",indexName:"مؤشر عمّان",cur:"د.أ",stocks:[["ARBK.AM","البنك العربي"]]},
+"🇲🇦 المغرب (CSE)":{index:"^MASI",indexName:"MASI",cur:"د.م",stocks:[["IAM.CS","اتصالات المغرب"],["ATW.CS","التجاري وفا"]]},
+"🇵🇰 باكستان (PSX)":{index:"^KSE",indexName:"KSE-100",cur:"Rs",stocks:[["OGDC.KA","OGDC"],["HBL.KA","حبيب بنك"]]},
+"🇻🇳 فيتنام (HOSE)":{index:"^VNINDEX.VN",indexName:"VN-Index",cur:"₫",stocks:[["VNM.VN","فيناميليك"],["VCB.VN","فيتكوم بنك"]]},
+"🇵🇭 الفلبين (PSE)":{index:"^PSEI.PS",indexName:"PSEi",cur:"₱",stocks:[["SM.PS","SM إنفستمنتس"],["BDO.PS","BDO"]]},
+"🇳🇿 نيوزيلندا (NZX)":{index:"^NZ50",indexName:"NZX 50",cur:"NZ$",stocks:[["FPH.NZ","فيشر آند بايكل"],["AIA.NZ","مطار أوكلاند"]]},
+"🇮🇪 أيرلندا (Euronext Dublin)":{index:"^ISEQ",indexName:"ISEQ",cur:"€",stocks:[["RYA.IR","رايان إير"],["A5G.IR","AIB"]]},
+"🇵🇹 البرتغال (Euronext Lisbon)":{index:"^PSI20",indexName:"PSI",cur:"€",stocks:[["EDP.LS","EDP"],["GALP.LS","غالب"]]},
+"🇬🇷 اليونان (ATHEX)":{index:"^ATG",indexName:"ASE General",cur:"€",stocks:[["OPAP.AT","OPAP"],["ETE.AT","البنك الوطني"]]},
+"🇫🇮 فنلندا (Nasdaq Helsinki)":{index:"^OMXH25",indexName:"OMXH25",cur:"€",stocks:[["NOKIA.HE","نوكيا"],["SAMPO.HE","سامبو"]]},
+"🇨🇿 التشيك (PSE)":{index:"^PX",indexName:"PX",cur:"Kč",stocks:[["CEZ.PR","CEZ"],["KOMB.PR","كوميرشني"]]},
+"🇭🇺 المجر (BSE)":{index:"^BUX",indexName:"BUX",cur:"Ft",stocks:[["OTP.BU","OTP بنك"],["MOL.BU","MOL"]]},
+"🇨🇱 تشيلي (BCS)":{index:"^IPSA",indexName:"IPSA",cur:"CL$",stocks:[["SQM.SN","SQM"],["FALABELLA.SN","فالابيلا"]]},
+"🇦🇷 الأرجنتين (BYMA)":{index:"^MERV",indexName:"MERVAL",cur:"AR$",stocks:[["GGAL.BA","غاليشيا"],["YPFD.BA","YPF"]]}
+
+};
+
+const I18N={
+ar:{dir:'rtl',name:'العربية',country:'البلد / البورصة: ',lang:'اللغة: ',cash:'رصيدك النقدي',total:'قيمة المحفظة الكلية',pl:'الربح/الخسارة',reset:'🔄 إعادة البدء بـ 1000$',index:'مؤشر السوق المختار',screen:'شاشة الأسعار الحقيقية',company:'الشركة',symbol:'الرمز',price:'السعر',today:'تغير اليوم',own:'أملك',chart:'الرسم البياني',trade:'التداول',qty:'الكمية: ',buy:'شراء',sell:'بيع',portfolio:'محفظتي',empty:'لا أسهم بعد — اشترِ أول سهم لك!',learn:'🎓 تعلّم التداول خطوة بخطوة'},
+en:{dir:'ltr',name:'English',country:'Country / Exchange: ',lang:'Language: ',cash:'Your cash',total:'Total portfolio',pl:'Profit/Loss',reset:'🔄 Restart with $1000',index:'Selected market index',screen:'Real price board',company:'Company',symbol:'Symbol',price:'Price',today:'Today',own:'Owned',chart:'Chart',trade:'Trading',qty:'Quantity: ',buy:'Buy',sell:'Sell',portfolio:'My portfolio',empty:'No shares yet — buy your first!',learn:'🎓 Learn trading step by step'},
+fr:{dir:'ltr',name:'Français',country:'Pays / Bourse : ',lang:'Langue : ',cash:'Votre argent',total:'Portefeuille total',pl:'Gain/Perte',reset:'🔄 Recommencer avec 1000$',index:'Indice du marché',screen:'Cours réels',company:'Société',symbol:'Symbole',price:'Prix',today:"Aujourd'hui",own:'Détenu',chart:'Graphique',trade:'Trading',qty:'Quantité : ',buy:'Acheter',sell:'Vendre',portfolio:'Mon portefeuille',empty:'Aucune action — achetez la première !',learn:'🎓 Apprendre le trading pas à pas'},
+es:{dir:'ltr',name:'Español',country:'País / Bolsa: ',lang:'Idioma: ',cash:'Tu efectivo',total:'Cartera total',pl:'Ganancia/Pérdida',reset:'🔄 Reiniciar con $1000',index:'Índice del mercado',screen:'Precios reales',company:'Empresa',symbol:'Símbolo',price:'Precio',today:'Hoy',own:'Tengo',chart:'Gráfico',trade:'Operar',qty:'Cantidad: ',buy:'Comprar',sell:'Vender',portfolio:'Mi cartera',empty:'Sin acciones aún — ¡compra la primera!',learn:'🎓 Aprende trading paso a paso'},
+de:{dir:'ltr',name:'Deutsch',country:'Land / Börse: ',lang:'Sprache: ',cash:'Dein Guthaben',total:'Gesamtportfolio',pl:'Gewinn/Verlust',reset:'🔄 Neustart mit $1000',index:'Marktindex',screen:'Echte Kurse',company:'Firma',symbol:'Symbol',price:'Preis',today:'Heute',own:'Besitz',chart:'Chart',trade:'Handeln',qty:'Menge: ',buy:'Kaufen',sell:'Verkaufen',portfolio:'Mein Portfolio',empty:'Noch keine Aktien — kauf die erste!',learn:'🎓 Trading Schritt für Schritt lernen'},
+it:{dir:'ltr',name:'Italiano',country:'Paese / Borsa: ',lang:'Lingua: ',cash:'Il tuo contante',total:'Portafoglio totale',pl:'Guadagno/Perdita',reset:'🔄 Ricomincia con $1000',index:'Indice di mercato',screen:'Prezzi reali',company:'Azienda',symbol:'Simbolo',price:'Prezzo',today:'Oggi',own:'Possiedo',chart:'Grafico',trade:'Trading',qty:'Quantità: ',buy:'Compra',sell:'Vendi',portfolio:'Il mio portafoglio',empty:'Nessuna azione — compra la prima!',learn:'🎓 Impara il trading passo dopo passo'},
+pt:{dir:'ltr',name:'Português',country:'País / Bolsa: ',lang:'Idioma: ',cash:'Seu dinheiro',total:'Carteira total',pl:'Lucro/Prejuízo',reset:'🔄 Reiniciar com $1000',index:'Índice do mercado',screen:'Preços reais',company:'Empresa',symbol:'Símbolo',price:'Preço',today:'Hoje',own:'Tenho',chart:'Gráfico',trade:'Negociar',qty:'Quantidade: ',buy:'Comprar',sell:'Vender',portfolio:'Minha carteira',empty:'Sem ações ainda — compre a primeira!',learn:'🎓 Aprenda trading passo a passo'},
+ru:{dir:'ltr',name:'Русский',country:'Страна / Биржа: ',lang:'Язык: ',cash:'Ваши деньги',total:'Весь портфель',pl:'Прибыль/Убыток',reset:'🔄 Начать заново с $1000',index:'Индекс рынка',screen:'Реальные цены',company:'Компания',symbol:'Тикер',price:'Цена',today:'Сегодня',own:'У меня',chart:'График',trade:'Торговля',qty:'Количество: ',buy:'Купить',sell:'Продать',portfolio:'Мой портфель',empty:'Акций пока нет — купите первую!',learn:'🎓 Учитесь трейдингу шаг за шагом'},
+zh:{dir:'ltr',name:'中文',country:'国家 / 交易所：',lang:'语言：',cash:'你的现金',total:'组合总值',pl:'盈亏',reset:'🔄 以 $1000 重新开始',index:'市场指数',screen:'真实价格',company:'公司',symbol:'代码',price:'价格',today:'今日',own:'持有',chart:'图表',trade:'交易',qty:'数量：',buy:'买入',sell:'卖出',portfolio:'我的组合',empty:'还没有股票——买入第一只！',learn:'🎓 一步步学习交易'},
+ja:{dir:'ltr',name:'日本語',country:'国 / 取引所：',lang:'言語：',cash:'現金',total:'ポートフォリオ合計',pl:'損益',reset:'🔄 $1000で再スタート',index:'市場指数',screen:'リアル価格',company:'会社',symbol:'銘柄',price:'価格',today:'本日',own:'保有',chart:'チャート',trade:'取引',qty:'数量：',buy:'買う',sell:'売る',portfolio:'私のポートフォリオ',empty:'まだ株がありません — 最初の一株を買おう！',learn:'🎓 段階的に取引を学ぶ'},
+ko:{dir:'ltr',name:'한국어',country:'국가 / 거래소: ',lang:'언어: ',cash:'현금',total:'총 포트폴리오',pl:'손익',reset:'🔄 $1000으로 다시 시작',index:'시장 지수',screen:'실시간 가격',company:'회사',symbol:'종목',price:'가격',today:'오늘',own:'보유',chart:'차트',trade:'거래',qty:'수량: ',buy:'매수',sell:'매도',portfolio:'내 포트폴리오',empty:'아직 주식이 없습니다 — 첫 주식을 사세요!',learn:'🎓 단계별로 거래 배우기'},
+hi:{dir:'ltr',name:'हिन्दी',country:'देश / बाज़ार: ',lang:'भाषा: ',cash:'आपकी नकदी',total:'कुल पोर्टफोलियो',pl:'लाभ/हानि',reset:'🔄 $1000 से फिर शुरू करें',index:'बाज़ार सूचकांक',screen:'वास्तविक कीमतें',company:'कंपनी',symbol:'प्रतीक',price:'कीमत',today:'आज',own:'मेरे पास',chart:'चार्ट',trade:'ट्रेडिंग',qty:'मात्रा: ',buy:'खरीदें',sell:'बेचें',portfolio:'मेरा पोर्टफोलियो',empty:'अभी शेयर नहीं — पहला खरीदें!',learn:'🎓 कदम-दर-कदम ट्रेडिंग सीखें'},
+tr:{dir:'ltr',name:'Türkçe',country:'Ülke / Borsa: ',lang:'Dil: ',cash:'Nakit paran',total:'Toplam portföy',pl:'Kâr/Zarar',reset:'🔄 $1000 ile yeniden başla',index:'Piyasa endeksi',screen:'Gerçek fiyatlar',company:'Şirket',symbol:'Sembol',price:'Fiyat',today:'Bugün',own:'Sahibim',chart:'Grafik',trade:'Alım Satım',qty:'Miktar: ',buy:'Al',sell:'Sat',portfolio:'Portföyüm',empty:'Henüz hisse yok — ilkini al!',learn:'🎓 Adım adım alım satım öğren'},
+fa:{dir:'rtl',name:'فارسی',country:'کشور / بورس: ',lang:'زبان: ',cash:'پول نقد شما',total:'کل سبد',pl:'سود/زیان',reset:'🔄 شروع دوباره با $1000',index:'شاخص بازار',screen:'قیمت‌های واقعی',company:'شرکت',symbol:'نماد',price:'قیمت',today:'امروز',own:'دارم',chart:'نمودار',trade:'معامله',qty:'تعداد: ',buy:'خرید',sell:'فروش',portfolio:'سبد من',empty:'هنوز سهمی نیست — اولین را بخرید!',learn:'🎓 قدم‌به‌قدم معامله یاد بگیرید'},
+ur:{dir:'rtl',name:'اردو',country:'ملک / اسٹاک ایکسچینج: ',lang:'زبان: ',cash:'آپ کی نقدی',total:'کل پورٹ فولیو',pl:'نفع/نقصان',reset:'🔄 $1000 سے دوبارہ شروع',index:'مارکیٹ انڈیکس',screen:'اصل قیمتیں',company:'کمپنی',symbol:'علامت',price:'قیمت',today:'آج',own:'میرے پاس',chart:'چارٹ',trade:'ٹریڈنگ',qty:'مقدار: ',buy:'خریدیں',sell:'بیچیں',portfolio:'میرا پورٹ فولیو',empty:'ابھی شیئر نہیں — پہلا خریدیں!',learn:'🎓 قدم بہ قدم ٹریڈنگ سیکھیں'},
+nl:{dir:'ltr',name:'Nederlands',country:'Land / Beurs: ',lang:'Taal: ',cash:'Je geld',total:'Totale portefeuille',pl:'Winst/Verlies',reset:'🔄 Herstart met $1000',index:'Marktindex',screen:'Echte koersen',company:'Bedrijf',symbol:'Symbool',price:'Prijs',today:'Vandaag',own:'Bezit',chart:'Grafiek',trade:'Handelen',qty:'Aantal: ',buy:'Kopen',sell:'Verkopen',portfolio:'Mijn portefeuille',empty:'Nog geen aandelen — koop het eerste!',learn:'🎓 Leer stap voor stap handelen'},
+pl:{dir:'ltr',name:'Polski',country:'Kraj / Giełda: ',lang:'Język: ',cash:'Twoja gotówka',total:'Cały portfel',pl:'Zysk/Strata',reset:'🔄 Zacznij od $1000',index:'Indeks rynku',screen:'Prawdziwe ceny',company:'Firma',symbol:'Symbol',price:'Cena',today:'Dziś',own:'Mam',chart:'Wykres',trade:'Handel',qty:'Ilość: ',buy:'Kup',sell:'Sprzedaj',portfolio:'Mój portfel',empty:'Brak akcji — kup pierwszą!',learn:'🎓 Ucz się handlu krok po kroku'},
+id:{dir:'ltr',name:'Bahasa Indonesia',country:'Negara / Bursa: ',lang:'Bahasa: ',cash:'Uang tunai Anda',total:'Total portofolio',pl:'Untung/Rugi',reset:'🔄 Mulai lagi dengan $1000',index:'Indeks pasar',screen:'Harga nyata',company:'Perusahaan',symbol:'Simbol',price:'Harga',today:'Hari ini',own:'Dimiliki',chart:'Grafik',trade:'Trading',qty:'Jumlah: ',buy:'Beli',sell:'Jual',portfolio:'Portofolio saya',empty:'Belum ada saham — beli yang pertama!',learn:'🎓 Belajar trading langkah demi langkah'},
+vi:{dir:'ltr',name:'Tiếng Việt',country:'Quốc gia / Sàn: ',lang:'Ngôn ngữ: ',cash:'Tiền mặt của bạn',total:'Tổng danh mục',pl:'Lãi/Lỗ',reset:'🔄 Bắt đầu lại với $1000',index:'Chỉ số thị trường',screen:'Giá thật',company:'Công ty',symbol:'Mã',price:'Giá',today:'Hôm nay',own:'Sở hữu',chart:'Biểu đồ',trade:'Giao dịch',qty:'Số lượng: ',buy:'Mua',sell:'Bán',portfolio:'Danh mục của tôi',empty:'Chưa có cổ phiếu — mua cổ phiếu đầu tiên!',learn:'🎓 Học giao dịch từng bước'},
+sv:{dir:'ltr',name:'Svenska',country:'Land / Börs: ',lang:'Språk: ',cash:'Dina pengar',total:'Total portfölj',pl:'Vinst/Förlust',reset:'🔄 Starta om med $1000',index:'Marknadsindex',screen:'Verkliga priser',company:'Företag',symbol:'Symbol',price:'Pris',today:'Idag',own:'Äger',chart:'Diagram',trade:'Handel',qty:'Antal: ',buy:'Köp',sell:'Sälj',portfolio:'Min portfölj',empty:'Inga aktier än — köp den första!',learn:'🎓 Lär dig handel steg för steg'}
+};
+let LANG=localStorage.getItem('bourseLang')||'ar';
+function applyLang(){const t=I18N[LANG]||I18N.ar;document.documentElement.lang=LANG;document.documentElement.dir=t.dir;
+ document.querySelectorAll('[data-i]').forEach(e=>{if(t[e.dataset.i])e.textContent=t[e.dataset.i]});}
+
+let country=Object.keys(MARKETS)[0],prices={},selected=null,history={};
+let state=JSON.parse(localStorage.getItem('bourseGame')||'{"cash":1000,"hold":{}}');
+const $=id=>document.getElementById(id);
+const sel=$('country');Object.keys(MARKETS).forEach(c=>{let o=document.createElement('option');o.textContent=c;sel.appendChild(o)});
+sel.onchange=()=>{country=sel.value;selected=null;refresh()};
+function save(){localStorage.setItem('bourseGame',JSON.stringify(state))}
+async function quote(sym){
+ const url=`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?range=1d&interval=5m`;
+ const tries=[url,'https://corsproxy.io/?url='+encodeURIComponent(url),'https://api.allorigins.win/raw?url='+encodeURIComponent(url)];
+ for(const u of tries){try{const r=await fetch(u);if(!r.ok)continue;const j=await r.json();
+  const res=j.chart.result[0],m=res.meta,closes=(res.indicators.quote[0].close||[]).filter(x=>x!=null);
+  return{price:m.regularMarketPrice,prev:m.chartPreviousClose||m.previousClose,closes};}catch(e){}}
+ return null;
+}
+async function refresh(){
+ const M=MARKETS[country];$('indexName').textContent=M.indexName;
+ const idx=await quote(M.index);
+ if(idx){const ch=(idx.price-idx.prev)/idx.prev*100;
+  $('indexVal').innerHTML=`${idx.price.toLocaleString(undefined,{maximumFractionDigits:2})} <span class="${ch>=0?'up':'down'}">${ch>=0?'▲':'▼'} ${Math.abs(ch).toFixed(2)}%</span>`;}
+ for(const [sym,name] of M.stocks){const q=await quote(sym);if(q){prices[sym]=q;history[sym]=q.closes;}}
+ $('updated').textContent='آخر تحديث: '+new Date().toLocaleTimeString('ar');
+ render();
+}
+function fmt(n){return MARKETS[country].cur+n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function render(){
+ const M=MARKETS[country];let tb=$('rows');tb.innerHTML='';
+ for(const [sym,name] of M.stocks){if($('halalOnly')&&$('halalOnly').checked&&(HALAL[sym]||[])[0]!=='ok')continue;const q=prices[sym];const tr=document.createElement('tr');
+  tr.className='stock'+(selected===sym?' sel':'');tr.onclick=()=>{selected=sym;const hh=HALAL[sym];if(hh)$('halalInfo').innerHTML=`<b>${name} (${sym})</b> — ${HALAL_BADGE[hh[0]]}<br>${hh[1]}`;render()};
+  if(q){const ch=(q.price-q.prev)/q.prev*100;
+   tr.innerHTML=`<td>${name} ${HALAL_BADGE[(HALAL[sym]||['mix'])[0]]}</td><td>${sym}</td><td><b>${fmt(q.price)}</b></td><td class="${ch>=0?'up':'down'}">${ch>=0?'▲':'▼'} ${Math.abs(ch).toFixed(2)}%</td><td>${state.hold[sym]||0}</td>`;}
+  else tr.innerHTML=`<td>${name} ${HALAL_BADGE[(HALAL[sym]||['mix'])[0]]}</td><td>${sym}</td><td colspan="3" class="muted">جاري التحميل…</td>`;
+  tb.appendChild(tr);}
+ let holdings=0,ph='';
+ for(const sym in state.hold){if(state.hold[sym]>0&&prices[sym]){const v=state.hold[sym]*prices[sym].price;holdings+=v;
+  ph+=`<div>${sym}: ${state.hold[sym]} سهم = <b>${fmt(v)}</b></div>`;}}
+ $('portfolio').innerHTML=ph||'لا أسهم بعد — اشترِ أول سهم لك!';
+ $('cash').textContent='$'+state.cash.toLocaleString(undefined,{minimumFractionDigits:2});
+ const tot=state.cash+holdings;$('total').textContent='$'+tot.toLocaleString(undefined,{minimumFractionDigits:2});
+ const pl=tot-1000;$('pl').innerHTML=`<span class="${pl>=0?'up':'down'}">${pl>=0?'+':''}$${pl.toFixed(2)}</span>`;
+ if(selected&&prices[selected]){$('chartTitle').textContent='الرسم البياني — '+selected+' ('+fmt(prices[selected].price)+')';
+  $('tradeInfo').textContent=`السهم المختار: ${selected} بسعر ${fmt(prices[selected].price)} — تملك ${state.hold[selected]||0} سهم.`;
+  draw(history[selected]||[]);}
+}
+function draw(data){const c=$('chart'),x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);
+ if(data.length<2){x.fillStyle='#9fb6d4';x.fillText('لا بيانات كافية بعد',20,110);return;}
+ const mn=Math.min(...data),mx=Math.max(...data),rg=(mx-mn)||1;
+ x.beginPath();data.forEach((v,i)=>{const px=i/(data.length-1)*(c.width-20)+10,py=c.height-15-(v-mn)/rg*(c.height-30);
+  i?x.lineTo(px,py):x.moveTo(px,py);});
+ x.strokeStyle=data[data.length-1]>=data[0]?'#2ecc71':'#ff5c5c';x.lineWidth=2.5;x.stroke();
+ x.fillStyle='#9fb6d4';x.font='13px sans-serif';
+ x.fillText('الأعلى '+mx.toFixed(2),10,16);x.fillText('الأدنى '+mn.toFixed(2),10,c.height-4);}
+function trade(dir){const q=prices[selected];if(!selected||!q){$('msg').textContent='اختر سهمًا أولًا.';return;}
+ const qty=Math.max(1,parseInt($('qty').value)||1),cost=q.price*qty;
+ if(dir>0){if(cost>state.cash){$('msg').innerHTML='<span class="down">رصيدك لا يكفي لهذه الكمية.</span>';return;}
+  state.cash-=cost;state.hold[selected]=(state.hold[selected]||0)+qty;
+  $('msg').innerHTML=`<span class="up">اشتريت ${qty} سهم ${selected} بـ ${fmt(cost)} ✅</span>`;}
+ else{if((state.hold[selected]||0)<qty){$('msg').innerHTML='<span class="down">لا تملك هذه الكمية للبيع.</span>';return;}
+  state.cash+=cost;state.hold[selected]-=qty;
+  $('msg').innerHTML=`<span class="up">بعت ${qty} سهم ${selected} بـ ${fmt(cost)} ✅</span>`;}
+ save();render();}
+function resetGame(){if(confirm('إعادة البدء برصيد 1000$؟ ستفقد محفظتك الحالية.')){
+ state={cash:1000,hold:{}};save();render();$('msg').textContent='بدأت من جديد بـ 1000$ 🎮';}}
+const langSel=$('lang');Object.keys(I18N).forEach(k=>{let o=document.createElement('option');o.value=k;o.textContent=I18N[k].name;langSel.appendChild(o)});
+langSel.value=LANG;langSel.onchange=()=>{LANG=langSel.value;localStorage.setItem('bourseLang',LANG);applyLang();updateFlag();render()};
+applyLang();
+
+const HALAL={
+AAPL:['ok','تقنية — نشاط أساسي حلال'],MSFT:['ok','برمجيات — نشاط أساسي حلال'],NVDA:['ok','رقائق ذكاء اصطناعي — نشاط حلال'],
+AMZN:['mix','تجارة إلكترونية — فيها مبيعات كحول/محتوى ترفيهي بنسبة صغيرة، مختلف فيه'],TSLA:['ok','سيارات كهربائية — نشاط حلال'],
+META:['mix','تواصل اجتماعي — إعلانات لمنتجات محرّمة أحيانًا، مختلف فيه'],
+'HSBA.L':['no','بنك تقليدي — فوائد ربوية'], 'BP.L':['mix','طاقة — نشاط مباح أصلًا مع ملاحظات بيئية وديون'],
+'SHEL.L':['mix','طاقة — نشاط مباح أصلًا مع ملاحظات بيئية وديون'],'AZN.L':['ok','أدوية — نشاط حلال'],
+'SAP.DE':['ok','برمجيات — نشاط حلال'],'SIE.DE':['mix','صناعة — لها تعرّض لقطاعات دفاعية/عسكرية'],
+'ALV.DE':['no','تأمين تقليدي — استثمارات ربوية'],'BMW.DE':['mix','سيارات — تمويل ربوي تابع للشركة'],
+'MC.PA':['no','LVMH — قسم كبير للخمور والمشروبات الروحية'],'OR.PA':['ok','مستحضرات تجميل — نشاط حلال غالبًا'],
+'TTE.PA':['mix','طاقة — نشاط مباح أصلًا مع ملاحظات'],'SAN.PA':['ok','أدوية — نشاط حلال'],
+'7203.T':['mix','سيارات — تمويل ربوي تابع'],'6758.T':['mix','إلكترونيات وترفيه وخدمات مالية'],
+'9984.T':['mix','استثمار تقني — ديون مرتفعة'],
+'2222.SR':['ok','أرامكو — طاقة، متوافقة في قوائم شرعية كثيرة'],'1120.SR':['ok','مصرف الراجحي — بنك إسلامي'],
+'7010.SR':['ok','اتصالات — نشاط حلال'],
+'COMI.CA':['no','بنك تقليدي — فوائد ربوية'],'HRHO.CA':['no','خدمات مالية تقليدية — فوائد ربوية'],
+'EMAAR.AE':['mix','عقارات — تمويل وديون تحتاج فحصًا'],'DIB.AE':['ok','دبي الإسلامي — بنك إسلامي']};
+const HALAL_BADGE={ok:'<span style="color:#2ecc71">🟢 متوافق</span>',mix:'<span style="color:#e8bc67">🟡 مختلف فيه</span>',no:'<span style="color:#ff5c5c">🔴 غير متوافق</span>'};
+$('halalOnly').onchange=render;
+
+
+Object.keys(MARKETS).forEach(c=>{let o=document.createElement('option');o.value=c;o.textContent=c;$('fCountry').appendChild(o)});
+async function unifiedSearch(){const q=$('searchQ').value.trim().toLowerCase(),fc=$('fCountry').value,
+ fh=$('fHalal').value,fd=$('fDir').value,fm=parseFloat($('fMax').value);
+ $('searchOut').textContent='جاري البحث في كل البورصات…';let rows='';
+ for(const c in MARKETS){if(fc&&c!==fc)continue;
+  for(const [sym,name] of MARKETS[c].stocks){
+   if(q&&!(name.toLowerCase().includes(q)||sym.toLowerCase().includes(q)))continue;
+   const hs=(HALAL[sym]||['mix'])[0];if(fh&&hs!==fh)continue;
+   if(!prices[sym]){const qq=await quote(sym);if(qq)prices[sym]=qq;}
+   const p=prices[sym];if(!p)continue;
+   const ch=(p.price-p.prev)/p.prev*100;
+   if(fd==='up'&&ch<0)continue;if(fd==='down'&&ch>=0)continue;
+   if(fm&&p.price>fm)continue;
+   rows+=`<div style="padding:8px;border-bottom:1px solid #1d2f4f;cursor:pointer" onclick="jumpTo('${c}','${sym}')">
+   <b>${name}</b> (${sym}) — ${c} — <b>${MARKETS[c].cur}${p.price.toFixed(2)}</b>
+   <span class="${ch>=0?'up':'down'}">${ch>=0?'▲':'▼'} ${Math.abs(ch).toFixed(2)}%</span> ${HALAL_BADGE[hs]}</div>`;}}
+ $('searchOut').innerHTML=rows||'لا نتائج مطابقة — جرّب توسيع الفلاتر.';}
+function jumpTo(c,sym){country=c;$('country').value=c;selected=sym;updateFlag();refresh();
+ window.scrollTo({top:0,behavior:'smooth'});}
+function calcPurify(){let holdings=0;for(const s in state.hold)if(prices[s])holdings+=state.hold[s]*prices[s].price;
+ const tot=state.cash+holdings,profit=Math.max(0,tot-1000),pct=parseFloat($('purPct').value)||0;
+ const pur=profit*pct/100,zakat=tot*0.025;
+ $('purOut').innerHTML=`قيمة محفظتك: <b>$${tot.toFixed(2)}</b> • ربحك: <b>$${profit.toFixed(2)}</b><br>
+ مبلغ التطهير (${pct}% من الربح): <b>$${pur.toFixed(2)}</b> يُتبرع به دون نية الصدقة<br>
+ زكاة الأسهم (2.5% عند الحول): <b>$${zakat.toFixed(2)}</b>`;
+ const M=MARKETS[country],greens=M.stocks.filter(([s])=>(HALAL[s]||[])[0]==='ok'&&prices[s]);
+ if(greens.length){const avg=greens.reduce((a,[s])=>a+(prices[s].price-prices[s].prev)/prices[s].prev*100,0)/greens.length;
+  $('halalModel').innerHTML=`سلة حلال نموذجية (${greens.map(g=>g[1]).join('، ')}): أداء اليوم
+  <span class="${avg>=0?'up':'down'}"><b>${avg>=0?'▲':'▼'} ${Math.abs(avg).toFixed(2)}%</b></span> — قارنها بأداء محفظتك.`;}}
+
+
+const FLAG_CODES={"أمريكا": "us", "بريطانيا": "gb", "ألمانيا": "de", "فرنسا": "fr", "اليابان": "jp", "السعودية": "sa", "مصر": "eg", "الإمارات": "ae", "كندا": "ca", "أستراليا": "au", "سويسرا": "ch", "إسبانيا": "es", "هولندا": "nl", "السويد": "se", "النرويج": "no", "الدنمارك": "dk", "بلجيكا": "be", "النمسا": "at", "بولندا": "pl", "تركيا": "tr", "الهند": "in", "هونغ كونغ": "hk", "الصين": "cn", "سنغافورة": "sg", "كوريا": "kr", "تايوان": "tw", "إندونيسيا": "id", "ماليزيا": "my", "تايلاند": "th", "البرازيل": "br", "المكسيك": "mx", "جنوب أفريقيا": "za", "قطر": "qa", "الكويت": "kw", "البحرين": "bh", "عُمان": "om", "الأردن": "jo", "المغرب": "ma", "باكستان": "pk", "فيتنام": "vn", "الفلبين": "ph", "نيوزيلندا": "nz", "أيرلندا": "ie", "البرتغال": "pt", "اليونان": "gr", "فنلندا": "fi", "التشيك": "cz", "المجر": "hu", "تشيلي": "cl", "الأرجنتين": "ar"};
+
+function updateFlag(){const name=country;let code='dz';
+ for(const k in FLAG_CODES)if(name.includes(k)){code=FLAG_CODES[k];break;}
+ $('flagImg').src=`https://flagcdn.com/w160/${code}.png`;
+ $('flagName').textContent=name;}
+
+const aiP=$('aiProvider');
+aiP.onchange=()=>{$('customRow').style.display=aiP.value==='custom'?'block':'none';
+ $('aiKey').value=localStorage.getItem('aiKey_'+aiP.value)||'';};
+$('aiKey').onchange=()=>localStorage.setItem('aiKey_'+aiP.value,$('aiKey').value);
+function marketContext(){const M=MARKETS[country];let s=`السوق: ${country}، المؤشر ${M.indexName}: ${$('indexVal').textContent}. الأسعار الحقيقية الآن:\n`;
+ for(const [sym,name] of M.stocks){const q=prices[sym];if(q)s+=`${name} (${sym}): ${q.price}، تغير اليوم ${((q.price-q.prev)/q.prev*100).toFixed(2)}%\n`;}
+ s+=`محفظة المستخدم الافتراضية: نقد $${state.cash.toFixed(2)}، أسهم: ${JSON.stringify(state.hold)}.`;
+ return s;}
+function buildPrompt(){const q=$('aiQ').value||'حلّل هذا السوق اليوم باحترافية: الاتجاه العام، أقوى وأضعف الأسهم، وماذا يفعل مبتدئ يتعلم التداول؟';
+ const halalNote=$('halalOnly').checked?' المستخدم يلتزم بالاستثمار الحلال فقط: راعِ الفحص الشرعي (لا خمور ولا قمار ولا ربا ولا صناعة سلاح) في كل توصية.':'';
+ return `أنت محلل أسواق مالية محترف يعلّم مبتدئًا.${halalNote}  ${marketContext()}\nسؤال المستخدم: ${q}\nأجب بلغة المستخدم، ببساطة واحترافية، مع تنبيه أن هذا تعليمي وليس نصيحة استثمارية.`;}
+function copyPrompt(){navigator.clipboard.writeText(buildPrompt()).then(()=>
+ $('aiOut').textContent='✅ اتنسخ التحليل — الصقه في ChatGPT أو Gemini أو Claude أو Muse أو أي أداة، وهيحلّل لك السوق بالأرقام الحقيقية.');}
+async function askAI(){const key=$('aiKey').value.trim(),out=$('aiOut');
+ if(!key){out.textContent='حط مفتاح API الخاص بك، أو استخدم زر النسخ المجاني.';return;}
+ out.textContent='جاري التحليل…';const prompt=buildPrompt();
+ try{let text='';
+  if(aiP.value==='gemini'){const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${key}`,
+   {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})});
+   const j=await r.json();text=j.candidates?.[0]?.content?.parts?.[0]?.text||JSON.stringify(j).slice(0,500);}
+  else if(aiP.value==='claude'){const r=await fetch('https://api.anthropic.com/v1/messages',
+   {method:'POST',headers:{'Content-Type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+   body:JSON.stringify({model:'claude-sonnet-4-5',max_tokens:1024,messages:[{role:'user',content:prompt}]})});
+   const j=await r.json();text=j.content?.[0]?.text||JSON.stringify(j).slice(0,500);}
+  else{const url=aiP.value==='custom'?$('aiUrl').value.trim():'https://api.openai.com/v1/chat/completions';
+   const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},
+   body:JSON.stringify({model:'gpt-4o-mini',messages:[{role:'user',content:prompt}]})});
+   const j=await r.json();text=j.choices?.[0]?.message?.content||JSON.stringify(j).slice(0,500);}
+  out.textContent=text;}catch(e){out.textContent='تعذر الاتصال بالأداة: '+e.message+' — جرّب زر النسخ المجاني.';}}
+
+refresh();setInterval(refresh,60000);
+</script></body></html>
