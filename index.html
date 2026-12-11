@@ -150,7 +150,22 @@ thead th{padding:4px 8px}
 <div id="userBox" style="display:none"><p>مرحبًا <b id="userName"></b> 👋</p>
 <button data-i="logout" onclick="signOut()">تسجيل الخروج</button></div>
 <h4 data-i="board">🏆 لوحة الصدارة</h4><div id="leaderboard" class="muted">تظهر هنا أفضل المحافظ بعد ربط الحسابات.</div></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
+// --- all most-active companies (live screener) ---
+async function loadAllActive(){
+ try{
+  const u='https://query2.finance.yahoo.com/v1/finance/screener/predefined/saved?scrIds=most_actives&count=100';
+  const r=await fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(u));
+  const d=await r.json();const qs=d.finance.result[0].quotes;
+  const usKey=Object.keys(MARKETS).find(k=>k.includes('NASDAQ'));
+  const have=new Set(MARKETS[usKey].stocks.map(s=>s[0]));
+  for(const q of qs){if(!have.has(q.symbol)){MARKETS[usKey].stocks.push([q.symbol,q.shortName||q.symbol]);have.add(q.symbol);}
+   if(q.regularMarketPrice)prices[q.symbol]={price:q.regularMarketPrice,prev:q.regularMarketPrice/(1+(q.regularMarketChangePercent||0)/100),closes:(history[q.symbol]||[])};}
+  if(country===usKey)render();
+ }catch(e){}
+}
+loadAllActive();setInterval(loadAllActive,300000);
+</script>
 <div class="card" data-tab="search"><h3 style="margin-top:0" data-i="searchTitle">🔎 البحث الموحّد في جميع بورصات العالم</h3>
 <p class="muted" data-i="pSearch">ابحث وصفِّ عبر كل البورصات دفعة واحدة، واضغط أي نتيجة للانتقال لبورصتها والتداول عليها.</p>
 <p><input id="searchQ" placeholder="ابحث باسم الشركة أو الرمز… مثال: آبل أو AAPL" style="width:100%"></p>
