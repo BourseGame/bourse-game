@@ -29,6 +29,29 @@ body.phone .grid2{grid-template-columns:1fr!important}
 .modebar button.on{background:#e8bc67;color:#0b1220;font-weight:700}
 details.card summary{cursor:pointer;font-weight:700;font-size:17px}
 </style>
+
+<style>
+:root{--gold:#e8bc67;--navy:#0a2540;--card:#101f38;--line:#22385c}
+body{background:radial-gradient(1200px 600px at 80% -10%,#14365e,#070f1d 60%);color:#e8eef7;font-family:system-ui,'Segoe UI',Tahoma,sans-serif}
+.card{background:linear-gradient(160deg,#12264a,#0d1a30);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+h1{color:#fff}h3{color:#fff}
+button{background:#17315c;color:#fff;border:1px solid #2a4a75;border-radius:12px;padding:9px 16px;cursor:pointer;font-size:15px}
+button:hover{border-color:var(--gold)}
+input,select{background:#0b1830;color:#fff;border:1px solid #2a4a75;border-radius:10px;padding:9px}
+table{width:100%;border-collapse:collapse}
+tr{border-top:1px solid #1d2f4f}td,th{padding:10px 6px;text-align:start}
+.up{color:#2ecc71}.down{color:#ff5c5c}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:700}
+.pill.up{background:rgba(46,204,113,.15)}.pill.down{background:rgba(255,92,92,.15)}
+.menuBtn{background:linear-gradient(160deg,#1a3560,#0d1a30);border:1px solid var(--gold);color:var(--gold);font-size:22px;border-radius:14px;padding:8px 16px}
+.mainMenu{display:none;background:linear-gradient(160deg,#132a52,#0b1830);border:1px solid var(--gold);border-radius:18px;padding:10px;margin:10px 0;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.mainMenu.open{display:block}
+.mainMenu button{display:block;width:100%;text-align:start;background:transparent;border:none;border-bottom:1px solid #1d2f4f;border-radius:0;padding:14px 12px;font-size:17px;color:#e8eef7}
+.mainMenu button:last-child{border-bottom:none}
+.mainMenu button.on{color:var(--gold);font-weight:700}
+.tabs{display:none}
+.bigIcon{font-size:44px;color:var(--gold)}
+</style>
 </head><body><div class="wrap">
 <header><div><h1>📈 لعبة البورصة</h1><div class="sub">أسعار حقيقية من الأسواق العالمية • رصيد افتراضي 1000$ • تعلّم بدون مخاطرة</div></div>
 <div><label data-i="country">البلد / البورصة: </label><select id="country"></select> <label data-i="lang">اللغة: </label><select id="lang"></select></div></header>
@@ -42,6 +65,18 @@ details.card summary{cursor:pointer;font-weight:700;font-size:17px}
 <div class="muted" id="updated"></div></div>
 </div>
 
+
+<div style="display:flex;align-items:center;gap:12px;margin:14px 0 4px">
+<button class="menuBtn" onclick="document.getElementById('mainMenu').classList.toggle('open')">☰</button>
+<span style="color:#e8bc67;font-weight:700;font-size:18px">القائمة الرئيسية</span></div>
+<nav class="mainMenu" id="mainMenu">
+<button data-t="market" class="on" onclick="showTab('market',this)">📈 السوق وشاشة الأسعار</button>
+<button data-t="search" onclick="showTab('search',this)">🔎 البحث الموحّد في بورصات العالم</button>
+<button data-t="halal" onclick="showTab('halal',this)">🕌 الاستثمار الحلال والحاسبة</button>
+<button data-t="ai" onclick="showTab('ai',this)">🤖 مساعد الذكاء الاصطناعي</button>
+<button data-t="account" onclick="showTab('account',this)">👤 حسابي ولوحة الصدارة</button>
+<button data-t="learn" onclick="showTab('learn',this)">🎓 تعلّم التداول</button>
+</nav>
 <div class="modebar card" style="padding:10px 14px">
 <span>العرض:</span>
 <button id="modePhone" data-i="phone" onclick="setMode('phone')">📱 وضع الهاتف</button>
@@ -104,6 +139,11 @@ details.card summary{cursor:pointer;font-weight:700;font-size:17px}
 <p><label>نسبة الدخل غير المتوافق %: </label><input id="purPct" type="number" value="2" min="0" max="100" style="width:80px">
 <button onclick="calcPurify()">احسب</button></p>
 <div id="purOut" class="muted"></div>
+<p><label>نطاق الحساب: </label><select id="calcScope" onchange="calcPurify()">
+<option value="all">على جميع الاستثمارات</option><option value="some">على استثمارات مختارة</option></select></p>
+<div id="calcPick"></div>
+<div id="allocOut" class="muted"></div>
+
 <h4>🌙 محفظة حلال نموذجية للمقارنة</h4>
 <div id="halalModel" class="muted">سلة متساوية من الأسهم الخضراء في السوق المختار — قارن أداءها اليوم بمحفظتك.</div></div>
 <div class="card"><h3 style="margin-top:0" data-i="aiTitle">🤖 مساعد ذكاء اصطناعي لتحليل السوق</h3>
@@ -223,8 +263,9 @@ const sel=$('country');Object.keys(MARKETS).forEach(c=>{let o=document.createEle
 sel.onchange=()=>{country=sel.value;selected=null;refresh()};
 function save(){localStorage.setItem('bourseGame',JSON.stringify(state))}
 async function quote(sym){
- const url=`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?range=1d&interval=5m`;
- const tries=[url,'https://corsproxy.io/?url='+encodeURIComponent(url),'https://api.allorigins.win/raw?url='+encodeURIComponent(url)];
+ const mk=host=>`https://${host}.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?range=1d&interval=5m`;
+ const tries=['https://api.allorigins.win/raw?url='+encodeURIComponent(mk('query2')),
+  'https://api.allorigins.win/raw?url='+encodeURIComponent(mk('query1')),mk('query2')];
  for(const u of tries){try{const r=await fetch(u);if(!r.ok)continue;const j=await r.json();
   const res=j.chart.result[0],m=res.meta,closes=(res.indicators.quote[0].close||[]).filter(x=>x!=null);
   return{price:m.regularMarketPrice,prev:m.chartPreviousClose||m.previousClose,closes};}catch(e){}}
@@ -270,7 +311,7 @@ function draw(data){const c=$('chart'),x=c.getContext('2d');x.clearRect(0,0,c.wi
 function trade(dir){const q=prices[selected];if(!selected||!q){$('msg').textContent='اختر سهمًا أولًا.';return;}
  const qty=Math.max(1,parseInt($('qty').value)||1),cost=q.price*qty;
  if(dir>0){if(cost>state.cash){$('msg').innerHTML='<span class="down">رصيدك لا يكفي لهذه الكمية.</span>';return;}
-  state.cash-=cost;state.hold[selected]=(state.hold[selected]||0)+qty;
+  state.cash-=cost;state.hold[selected]=(state.hold[selected]||0)+qty;state.holdCountry=state.holdCountry||{};state.holdCountry[selected]=country;
   $('msg').innerHTML=`<span class="up">اشتريت ${qty} سهم ${selected} بـ ${fmt(cost)} ✅</span>`;}
  else{if((state.hold[selected]||0)<qty){$('msg').innerHTML='<span class="down">لا تملك هذه الكمية للبيع.</span>';return;}
   state.cash+=cost;state.hold[selected]-=qty;
@@ -320,7 +361,7 @@ async function unifiedSearch(){const q=$('searchQ').value.trim().toLowerCase(),f
    <span class="${ch>=0?'up':'down'}">${ch>=0?'▲':'▼'} ${Math.abs(ch).toFixed(2)}%</span> ${HALAL_BADGE[hs]}</div>`;}}
  $('searchOut').innerHTML=rows||'لا نتائج مطابقة — جرّب توسيع الفلاتر.';}
 function jumpTo(c,sym){country=c;$('country').value=c;selected=sym;updateFlag();refresh();
- window.scrollTo({top:0,behavior:'smooth'});}
+ document.getElementById('mainMenu').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});}
 function calcPurify(){let holdings=0;for(const s in state.hold)if(prices[s])holdings+=state.hold[s]*prices[s].price;
  const tot=state.cash+holdings,profit=Math.max(0,tot-1000),pct=parseFloat($('purPct').value)||0;
  const pur=profit*pct/100,zakat=tot*0.025;
@@ -378,10 +419,10 @@ function setMode(m){document.body.classList.toggle('phone',m==='phone');
  $('modePhone').classList.toggle('on',m==='phone');
  $('modeBrowser').classList.toggle('on',m==='browser');
  localStorage.setItem('bourseMode',m);}
-function showTab(t,btn){document.querySelectorAll('#tabs button').forEach(b=>b.classList.remove('on'));
+function showTab(t,btn){document.querySelectorAll('#mainMenu button').forEach(b=>b.classList.remove('on'));
  btn.classList.add('on');
  document.querySelectorAll('[data-tab]').forEach(el=>el.style.display=el.dataset.tab===t?'':'none');
- window.scrollTo({top:0,behavior:'smooth'});}
+ document.getElementById('mainMenu').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});}
 function assignTabs(){document.querySelectorAll('.card').forEach(c=>{const tx=c.textContent;
  if(tx.includes('البحث الموحّد'))c.dataset.tab='search';
  else if(tx.includes('الاستثمار الحلال —')||tx.includes('حاسبة تطهير'))c.dataset.tab='halal';
