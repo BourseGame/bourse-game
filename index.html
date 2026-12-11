@@ -523,5 +523,5 @@ function calcPurify(){const scope=($('calcScope')||{}).value||'all';
  else $('halalModel').textContent=LANG==='ar'
   ?'لا سهم متوافق بصرامة بسعر متاح بعد في الأسواق المحمّلة — بمعيار الصفر لا نضع أي سهم هنا حتى يثبت توافقه ويصل سعره.'
   :'No strictly compliant stock with a loaded price yet — under zero tolerance we place nothing here until compliance is proven and its price loads.';}
-loadAllActive();setInterval(loadAllActive,300000);setTimeout(calcPurify,2500);setInterval(calcPurify,60000);
+sel.value=country;try{updateFlag()}catch(e){}refresh();setInterval(refresh,60000);unifiedSearch();loadAllActive();setInterval(loadAllActive,300000);setTimeout(calcPurify,2500);setInterval(calcPurify,60000);
 </script></div></body></html>
