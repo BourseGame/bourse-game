@@ -169,22 +169,7 @@ label{white-space:nowrap}
 <div id="userBox" style="display:none"><p>مرحبًا <b id="userName"></b> 👋</p>
 <button data-i="logout" onclick="signOut()">تسجيل الخروج</button></div>
 <h4 data-i="board">🏆 لوحة الصدارة</h4><div id="leaderboard" class="muted">تظهر هنا أفضل المحافظ بعد ربط الحسابات.</div></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
-// --- all most-active companies (live screener) ---
-async function loadAllActive(){
- try{
-  const u='https://query2.finance.yahoo.com/v1/finance/screener/predefined/saved?scrIds=most_actives&count=100';
-  const r=await fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(u));
-  const d=await r.json();const qs=d.finance.result[0].quotes;
-  const usKey=Object.keys(MARKETS).find(k=>k.includes('NASDAQ'));
-  const have=new Set(MARKETS[usKey].stocks.map(s=>s[0]));
-  for(const q of qs){if(!have.has(q.symbol)){MARKETS[usKey].stocks.push([q.symbol,q.shortName||q.symbol]);have.add(q.symbol);}
-   if(q.regularMarketPrice)prices[q.symbol]={price:q.regularMarketPrice,prev:q.regularMarketPrice/(1+(q.regularMarketChangePercent||0)/100),closes:(history[q.symbol]||[])};}
-  if(country===usKey)render();
- }catch(e){}
-}
-loadAllActive();setInterval(loadAllActive,300000);
-</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <div class="card" data-tab="search"><h3 style="margin-top:0" data-i="searchTitle">🔎 البحث الموحّد في جميع بورصات العالم</h3>
 <p class="muted" data-i="pSearch">ابحث وصفِّ عبر كل البورصات دفعة واحدة، واضغط أي نتيجة للانتقال لبورصتها والتداول عليها.</p>
 <p><input id="searchQ" placeholder="ابحث باسم الشركة أو الرمز… مثال: آبل أو AAPL" style="width:100%"></p>
@@ -321,7 +306,7 @@ Object.assign(I18N.ar,{subtitle:'أسعار حقيقية من 50 بورصة عا
 function applyLang(){const t=I18N[LANG]||I18N.ar;document.documentElement.lang=LANG;document.documentElement.dir=t.dir;
  document.querySelectorAll('[data-i]').forEach(e=>{if(t[e.dataset.i])e.textContent=t[e.dataset.i]});}
 
-let country=Object.keys(MARKETS)[0],prices={},selected=null,history={};
+let country=Object.keys(MARKETS).find(k=>k.includes("NASDAQ")),prices={},selected=null,history={};
 let state=JSON.parse(localStorage.getItem('bourseGame')||'{"cash":1000,"hold":{}}');
 const $=id=>document.getElementById(id);
 const sel=$('country');Object.keys(MARKETS).forEach(c=>{let o=document.createElement('option');o.textContent=c;sel.appendChild(o)});
@@ -439,7 +424,7 @@ function calcPurify(){let holdings=0;for(const s in state.hold)if(prices[s])hold
   <span class="${avg>=0?'up':'down'}"><b>${avg>=0?'▲':'▼'} ${Math.abs(avg).toFixed(2)}%</b></span> — قارنها بأداء محفظتك.`;}}
 
 
-const FLAG_CODES={"أمريكا": "us", "بريطانيا": "gb", "ألمانيا": "de", "فرنسا": "fr", "اليابان": "jp", "السعودية": "sa", "مصر": "eg", "الإمارات": "ae", "كندا": "ca", "أستراليا": "au", "سويسرا": "ch", "إسبانيا": "es", "هولندا": "nl", "السويد": "se", "النرويج": "no", "الدنمارك": "dk", "بلجيكا": "be", "النمسا": "at", "بولندا": "pl", "تركيا": "tr", "الهند": "in", "هونغ كونغ": "hk", "الصين": "cn", "سنغافورة": "sg", "كوريا": "kr", "تايوان": "tw", "إندونيسيا": "id", "ماليزيا": "my", "تايلاند": "th", "البرازيل": "br", "المكسيك": "mx", "جنوب أفريقيا": "za", "قطر": "qa", "الكويت": "kw", "البحرين": "bh", "عُمان": "om", "الأردن": "jo", "المغرب": "ma", "باكستان": "pk", "فيتنام": "vn", "الفلبين": "ph", "نيوزيلندا": "nz", "أيرلندا": "ie", "البرتغال": "pt", "اليونان": "gr", "فنلندا": "fi", "التشيك": "cz", "المجر": "hu", "تشيلي": "cl", "الأرجنتين": "ar"};
+const FLAG_CODES={"الجزائر":"dz","أمريكا": "us", "بريطانيا": "gb", "ألمانيا": "de", "فرنسا": "fr", "اليابان": "jp", "السعودية": "sa", "مصر": "eg", "الإمارات": "ae", "كندا": "ca", "أستراليا": "au", "سويسرا": "ch", "إسبانيا": "es", "هولندا": "nl", "السويد": "se", "النرويج": "no", "الدنمارك": "dk", "بلجيكا": "be", "النمسا": "at", "بولندا": "pl", "تركيا": "tr", "الهند": "in", "هونغ كونغ": "hk", "الصين": "cn", "سنغافورة": "sg", "كوريا": "kr", "تايوان": "tw", "إندونيسيا": "id", "ماليزيا": "my", "تايلاند": "th", "البرازيل": "br", "المكسيك": "mx", "جنوب أفريقيا": "za", "قطر": "qa", "الكويت": "kw", "البحرين": "bh", "عُمان": "om", "الأردن": "jo", "المغرب": "ma", "باكستان": "pk", "فيتنام": "vn", "الفلبين": "ph", "نيوزيلندا": "nz", "أيرلندا": "ie", "البرتغال": "pt", "اليونان": "gr", "فنلندا": "fi", "التشيك": "cz", "المجر": "hu", "تشيلي": "cl", "الأرجنتين": "ar"};
 
 function updateFlag(){const name=country;let code='dz';
  for(const k in FLAG_CODES)if(name.includes(k)){code=FLAG_CODES[k];break;}
@@ -530,4 +515,19 @@ async function askAI(){const key=$('aiKey').value.trim(),out=$('aiOut');
   out.textContent=text;}catch(e){out.textContent='تعذر الاتصال بالأداة: '+e.message+' — جرّب زر النسخ المجاني.';}}
 
 refresh();setInterval(refresh,60000);
+
+// --- all most-active companies (live screener) ---
+async function loadAllActive(){
+ try{
+  const u='https://query2.finance.yahoo.com/v1/finance/screener/predefined/saved?scrIds=most_actives&count=100';
+  const r=await fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(u));
+  const d=await r.json();const qs=d.finance.result[0].quotes;
+  const usKey=Object.keys(MARKETS).find(k=>k.includes('NASDAQ'));
+  const have=new Set(MARKETS[usKey].stocks.map(s=>s[0]));
+  for(const q of qs){if(!have.has(q.symbol)){MARKETS[usKey].stocks.push([q.symbol,q.shortName||q.symbol]);have.add(q.symbol);}
+   if(q.regularMarketPrice)prices[q.symbol]={price:q.regularMarketPrice,prev:q.regularMarketPrice/(1+(q.regularMarketChangePercent||0)/100),closes:(history[q.symbol]||[])};}
+  if(country===usKey)render();
+ }catch(e){}
+}
+loadAllActive();setInterval(loadAllActive,300000);
 </script></div></body></html>
