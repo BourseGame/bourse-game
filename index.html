@@ -94,7 +94,7 @@ label{white-space:nowrap}
 </head><body><div class="wrap">
 <header class="card" style="background:linear-gradient(120deg,#0a2540 55%,#123a63);overflow:hidden;position:relative">
 <div style="display:flex;gap:16px;align-items:center">
-<img id="flagImg" src="https://flagcdn.com/w320/us.png" alt="" style="width:190px;max-width:42%;height:150px;object-fit:cover;border-radius:16px;box-shadow:0 10px 28px rgba(0,0,0,.55);border:1px solid rgba(232,188,103,.35)">
+<img id="flagImg" src="https://flagcdn.com/w320/us.png" alt="" style="width:150px;max-width:36%;height:110px;object-fit:cover;border-radius:16px;box-shadow:0 10px 28px rgba(0,0,0,.55);border:1px solid rgba(232,188,103,.35)">
 <div style="flex:1"><h1 data-i="gameTitle" style="margin:0;font-size:34px">📈 لعبة البورصة</h1>
 <div class="sub" data-i="subtitle" style="color:#cfe0f2;margin:6px 0">أسعار حقيقية من 50 بورصة عالمية - رصيد افتراضي ألف دولار - 20 لغة</div>
 <div id="flagName" style="color:#e8bc67;font-weight:700"></div>
@@ -123,7 +123,7 @@ label{white-space:nowrap}
 <button data-i="tabLearn" data-t="learn" onclick="showTab('learn',this)">🎓 تعلّم التداول</button>
 </nav>
 <div class="modebar card" style="padding:10px 14px">
-<span>العرض:</span>
+<span data-i="displayLbl">العرض:</span>
 <button id="modePhone" data-i="phone" onclick="setMode('phone')">📱 وضع الهاتف</button>
 <button id="modeBrowser" data-i="browser" onclick="setMode('browser')">🖥️ وضع المتصفح</button>
 <span class="muted" style="margin-inline-start:auto" data-i="pSettings">الإعدادات المتقدمة مخفية داخل أقسامها — افتحها عند الحاجة فقط</span>
@@ -302,6 +302,8 @@ for(const l in I18N)Object.assign(I18N[l],I18N_EXT2.en,I18N_EXT2[l]||{});
 Object.assign(I18N.ar,{gameTitle:'📈 لعبة البورصة',mainMenu:'القائمة الرئيسية'});Object.assign(I18N.en,{gameTitle:'📈 Stock Market Game',mainMenu:'Main menu'});Object.assign(I18N.fr,{gameTitle:'📈 Jeu de la Bourse',mainMenu:'Menu principal'});
 
 Object.assign(I18N.ar,{subtitle:'أسعار حقيقية من 50 بورصة عالمية - رصيد افتراضي ألف دولار - 20 لغة'});Object.assign(I18N.en,{subtitle:'Real prices from 50 world exchanges - $1,000 virtual balance - 20 languages'});Object.assign(I18N.fr,{subtitle:'Prix réels de 50 bourses mondiales - solde virtuel 1 000 $ - 20 langues'});
+
+Object.assign(I18N.ar,{displayLbl:'العرض:'});Object.assign(I18N.en,{displayLbl:'Display:'});Object.assign(I18N.fr,{displayLbl:'Affichage :'});
 function applyLang(){const t=I18N[LANG]||I18N.ar;document.documentElement.lang=LANG;document.documentElement.dir=t.dir;
  document.querySelectorAll('[data-i]').forEach(e=>{if(t[e.dataset.i])e.textContent=t[e.dataset.i]});}
 
@@ -329,6 +331,12 @@ async function refresh(){
  $('updated').textContent=(LANG==='ar'?'آخر تحديث: ':'Updated: ')+new Date().toLocaleTimeString(LANG);try{localStorage.setItem('bourseCache',JSON.stringify({p:prices,h:history}));}catch(e){}
  render();
 }
+
+// --- FX: convert every market currency to USD cash ---
+const FX_FALLBACK={'$':1,'£':1.27,'€':1.08,'¥':0.0066,'ر.س':0.267,'ج.م':0.02,'د.إ':0.272,'C$':0.71,'A$':0.65,'CHF':1.13,'kr':0.095,'zł':0.25,'₺':0.029,'₹':0.012,'HK$':0.128,'S$':0.74,'₩':0.00072,'NT$':0.031,'د.ق':0.275,'د.ك':3.25,'د.ب':2.65,'ر.ع':2.6,'د.أ':1.41,'د.م':0.1,'Rs':0.0036,'Rp':0.000062,'RM':0.21,'฿':0.029,'R$':0.17,'Mex$':0.05,'R':0.055,'₫':0.00004,'₱':0.017,'NZ$':0.59,'Kč':0.043,'Ft':0.0028,'CLP$':0.0011,'ARS$':0.001};
+let FX={...FX_FALLBACK};
+function usdRate(c){const cur=(MARKETS[c||country]||{}).cur;return FX[cur]||1;}
+function priceUSD(sym,c){return prices[sym]?prices[sym].price*usdRate(c||(state.holdCountry||{})[sym]):0;}
 function fmt(n){return MARKETS[country].cur+n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
 function render(){
  const M=MARKETS[country];let tb=$('rows');tb.innerHTML='';
@@ -339,8 +347,8 @@ function render(){
   else tr.innerHTML=`<td>${name} ${HALAL_BADGE[(HALAL[sym]||['mix'])[0]]}</td><td>${sym}</td><td colspan="3" class="muted">…</td>`;
   tb.appendChild(tr);}
  let holdings=0,ph='';
- for(const sym in state.hold){if(state.hold[sym]>0&&prices[sym]){const v=state.hold[sym]*prices[sym].price;holdings+=v;
-  ph+=`<div>${sym}: ${state.hold[sym]} سهم = <b>${fmt(v)}</b></div>`;}}
+ for(const sym in state.hold){if(state.hold[sym]>0&&prices[sym]){const v=state.hold[sym]*priceUSD(sym);holdings+=v;
+  ph+=`<div>${sym}: ${state.hold[sym]} سهم = <b>$${v.toFixed(2)}</b></div>`;}}
  $('portfolio').innerHTML=ph||(LANG==='ar'?'لا أسهم بعد — اشترِ أول سهم لك!':'No shares yet — buy your first!');
  $('cash').textContent='$'+state.cash.toLocaleString(undefined,{minimumFractionDigits:2});
  const tot=state.cash+holdings;$('total').textContent='$'+tot.toLocaleString(undefined,{minimumFractionDigits:2});
@@ -358,12 +366,12 @@ function draw(data){const c=$('chart'),x=c.getContext('2d');x.clearRect(0,0,c.wi
  x.fillStyle='#9fb6d4';x.font='13px sans-serif';
  x.fillText('الأعلى '+mx.toFixed(2),10,16);x.fillText('الأدنى '+mn.toFixed(2),10,c.height-4);}
 function trade(dir){const q=prices[selected];if(!selected||!q){$('msg').textContent='اختر سهمًا أولًا.';return;}
- const qty=Math.max(1,parseInt($('qty').value)||1),cost=q.price*qty;
+ const qty=Math.max(1,parseInt($('qty').value)||1),cost=q.price*usdRate()*qty;state.avg=state.avg||{};state.hist=state.hist||[];
  if(dir>0){if(cost>state.cash){$('msg').innerHTML='<span class="down">رصيدك لا يكفي لهذه الكمية.</span>';return;}
-  state.cash-=cost;state.hold[selected]=(state.hold[selected]||0)+qty;state.holdCountry=state.holdCountry||{};state.holdCountry[selected]=country;
+  state.cash-=cost;const _old=state.hold[selected]||0;state.avg[selected]=_old?((state.avg[selected]||0)*_old+cost)/(_old+qty):cost/qty;state.hold[selected]=_old+qty;state.hist.unshift(new Date().toLocaleString('ar')+' شراء '+qty+' '+selected+' بـ $'+cost.toFixed(2));state.holdCountry=state.holdCountry||{};state.holdCountry[selected]=country;
   $('msg').innerHTML=`<span class="up">اشتريت ${qty} سهم ${selected} بـ ${fmt(cost)} ✅</span>`;}
  else{if((state.hold[selected]||0)<qty){$('msg').innerHTML='<span class="down">لا تملك هذه الكمية للبيع.</span>';return;}
-  state.cash+=cost;state.hold[selected]-=qty;
+  state.cash+=cost;state.hold[selected]-=qty;state.hist.unshift(new Date().toLocaleString('ar')+' بيع '+qty+' '+selected+' بـ $'+cost.toFixed(2));
   $('msg').innerHTML=`<span class="up">بعت ${qty} سهم ${selected} بـ ${fmt(cost)} ✅</span>`;}
  save();render();}
 function resetGame(){if(confirm('إعادة البدء برصيد 1000$؟ ستفقد محفظتك الحالية.')){
@@ -460,7 +468,7 @@ async function loadBoard(){if(!sb)return;
  const {data}=await sb.from('portfolios').select('name,total').order('total',{ascending:false}).limit(10);
  if(data&&data.length)$('leaderboard').innerHTML=data.map((r,i)=>
   `${i+1}. <b>${r.name}</b> — $${Number(r.total).toFixed(2)}`).join('<br>');}
-function totalValue(){let t=state.cash;for(const s in state.hold)if(prices[s])t+=state.hold[s]*prices[s].price;return t;}
+function totalValue(){let t=state.cash;for(const s in state.hold)if(prices[s])t+=state.hold[s]*priceUSD(s);return t;}
 setInterval(saveCloud,30000);
 
 
