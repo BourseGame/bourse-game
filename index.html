@@ -50,6 +50,18 @@ tr.stock{cursor:pointer}tr.stock:hover{background:#16263f}tr.sel{background:#1a3
 <div id="halalInfo" class="muted">فعّل الخيار لتصفية الشاشة، واضغط أي سهم لعرض تفاصيل فحصه الشرعي هنا.</div>
 <p class="muted">⚠️ فحص تعليمي مبسّط وليس فتوى — تحقق دائمًا من مصدر شرعي موثوق قبل الاستثمار الحقيقي، ولا تنسَ تطهير الأرباح من أي نسبة دخل غير متوافق وزكاة الأسهم.</p></div>
 
+
+<div class="card"><h3 style="margin-top:0">👤 حسابي</h3>
+<div id="authBox">
+<p class="muted">سجّل بضغطة واحدة بجوجل أو بالإيميل، ومحفظتك هتتحفظ وتفتح معاك من أي جهاز، وتظهر في لوحة الصدارة.</p>
+<button onclick="signInGoogle()">🔵 الدخول بجوجل</button>
+<p><input id="authEmail" type="email" placeholder="الإيميل" style="width:60%">
+<button onclick="signInEmail()">رابط دخول بالإيميل</button></p>
+<div id="authMsg" class="muted"></div></div>
+<div id="userBox" style="display:none"><p>مرحبًا <b id="userName"></b> 👋</p>
+<button onclick="signOut()">تسجيل الخروج</button></div>
+<h4>🏆 لوحة الصدارة</h4><div id="leaderboard" class="muted">تظهر هنا أفضل المحافظ بعد ربط الحسابات.</div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <div class="card"><h3 style="margin-top:0">🔎 البحث الموحّد في جميع بورصات العالم</h3>
 <p class="muted">ابحث وصفِّ عبر كل البورصات دفعة واحدة، واضغط أي نتيجة للانتقال لبورصتها والتداول عليها.</p>
 <p><input id="searchQ" placeholder="ابحث باسم الشركة أو الرمز… مثال: آبل أو AAPL" style="width:100%"></p>
@@ -293,6 +305,39 @@ function updateFlag(){const name=country;let code='dz';
  for(const k in FLAG_CODES)if(name.includes(k)){code=FLAG_CODES[k];break;}
  $('flagImg').src=`https://flagcdn.com/w160/${code}.png`;
  $('flagName').textContent=name;}
+
+
+// إعداد Supabase — يُملأ بعد إنشاء المشروع المجاني
+const SUPABASE_URL='', SUPABASE_ANON_KEY='';
+let sb=null,currentUser=null;
+if(SUPABASE_URL&&window.supabase){sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+ sb.auth.getSession().then(({data})=>setUser(data.session?.user||null));
+ sb.auth.onAuthStateChange((e,s)=>setUser(s?.user||null));}
+function setUser(u){currentUser=u;
+ $('authBox').style.display=u?'none':'block';$('userBox').style.display=u?'block':'none';
+ if(u){$('userName').textContent=u.user_metadata?.full_name||u.email;loadCloud();loadBoard();}}
+function needSetup(){if(sb)return false;
+ $('authMsg').textContent='ربط الحسابات جاهز في الكود وبانتظار تفعيل مشروع Supabase المجاني.';return true;}
+async function signInGoogle(){if(needSetup())return;
+ await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href}});}
+async function signInEmail(){if(needSetup())return;const em=$('authEmail').value.trim();
+ if(!em){$('authMsg').textContent='اكتب إيميلك الأول.';return;}
+ const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.href}});
+ $('authMsg').textContent=error?('تعذر الإرسال: '+error.message):'وصلك رابط دخول على إيميلك — اضغطه وتدخل فورًا من غير كلمة سر.';}
+async function signOut(){if(sb)await sb.auth.signOut();}
+async function saveCloud(){if(!sb||!currentUser)return;
+ await sb.from('portfolios').upsert({user_id:currentUser.id,
+  name:currentUser.user_metadata?.full_name||currentUser.email,
+  cash:state.cash,hold:state.hold,total:totalValue(),updated_at:new Date().toISOString()});}
+async function loadCloud(){if(!sb||!currentUser)return;
+ const {data}=await sb.from('portfolios').select('*').eq('user_id',currentUser.id).single();
+ if(data){state={cash:data.cash,hold:data.hold||{}};save();render();}}
+async function loadBoard(){if(!sb)return;
+ const {data}=await sb.from('portfolios').select('name,total').order('total',{ascending:false}).limit(10);
+ if(data&&data.length)$('leaderboard').innerHTML=data.map((r,i)=>
+  `${i+1}. <b>${r.name}</b> — $${Number(r.total).toFixed(2)}`).join('<br>');}
+function totalValue(){let t=state.cash;for(const s in state.hold)if(prices[s])t+=state.hold[s]*prices[s].price;return t;}
+setInterval(saveCloud,30000);
 
 const aiP=$('aiProvider');
 aiP.onchange=()=>{$('customRow').style.display=aiP.value==='custom'?'block':'none';
