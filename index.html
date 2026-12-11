@@ -196,13 +196,13 @@ td:nth-child(1){width:38%!important}td:nth-child(2){width:15%!important}td:nth-c
 
 <div class="card" data-tab="halal"><h3 style="margin-top:0" data-i="halalTitle">🕌 الاستثمار الحلال — فحص شرعي للأسهم</h3>
 <p class="muted" data-i="pHalal">كثير من المستثمرين يريدون الاستثمار بشرط ألا يخالف نشاط الشركة الشريعة: لا خمور، لا قمار، لا لحم خنزير، لا بنوك ربوية، ولا شركات تعتاش على الحروب وصناعة السلاح. هذا الفحص التعليمي صارم بلا أي هامش تراخٍ: أي دخل محرّم أو دين ربوي مهما صغُرت نسبته يُخرج الشركة من التوافق.</p>
-<div class="muted" style="border:1px solid #22385c;border-radius:14px;padding:12px;margin:10px 0;line-height:1.9">
+<div id="criteriaBox" class="muted" style="border:1px solid #22385c;border-radius:14px;padding:12px;margin:10px 0;line-height:1.9">
 <b style="color:#e8bc67">معايير الفحص الصارمة (بلا أي هامش تراخٍ):</b><br>
 🟢 <b>متوافق بصرامة:</b> النشاط حلال بالكامل، وصفر دخل محرّم مهما صغُرت نسبته، وصفر ديون أو ودائع ربوية، وصفر تعرّض لأي نشاط محرّم — لا حد 5% ولا 30% عندنا.<br>
 🟡 <b>مشكوك:</b> أي نسبة دخل محرّم أو دين ربوي أو تعرّض جزئي مهما كانت بسيطة تُخرج الشركة من «المتوافق» فورًا إلى المشكوك.<br>
 🔴 <b>غير متوافق:</b> النشاط الأساسي محرّم (بنك/تأمين تقليدي، خمور، قمار) أو تجاوز واضح للحدود.<br>
 ⚪ <b>يحتاج فحصًا:</b> لا توجد بيانات كافية عندنا بعد — لا نحكم عليه حتى يُفحص من مصدر شرعي موثوق.<br>
-⚠️ هذا تصنيف تعليمي مبسّط مبني على النشاط المعلن، وليس فتوى ولا بديلًا عن هيئة شرعية معتمدة قبل أي استثمار حقيقي.</div><p><label><input type="checkbox" id="halalOnly"> إظهار الأسهم المتوافقة شرعيًا فقط</label></p>
+⚠️ هذا تصنيف تعليمي مبسّط مبني على النشاط المعلن، وليس فتوى ولا بديلًا عن هيئة شرعية معتمدة قبل أي استثمار حقيقي.</div><p><label><input type="checkbox" id="halalOnly"> <span data-i="halalOnlyLbl">إظهار الأسهم المتوافقة بصرامة فقط</span></label></p>
 <div id="halalInfo" class="muted" data-i="pHalalInfo">فعّل الخيار لتصفية الشاشة، واضغط أي سهم لعرض تفاصيل فحصه الشرعي هنا.</div>
 <p class="muted" data-i="pFatwa">⚠️ فحص تعليمي مبسّط وليس فتوى — تحقق دائمًا من مصدر شرعي موثوق قبل الاستثمار الحقيقي، ولا تنسَ تطهير الأرباح من أي نسبة دخل غير متوافق وزكاة الأسهم.</p></div>
 
@@ -222,22 +222,22 @@ td:nth-child(1){width:38%!important}td:nth-child(2){width:15%!important}td:nth-c
 <p class="muted" data-i="pSearch">ابحث وصفِّ عبر كل البورصات دفعة واحدة، واضغط أي نتيجة للانتقال لبورصتها والتداول عليها.</p>
 <p><input id="searchQ" placeholder="ابحث باسم الشركة أو الرمز… مثال: آبل أو AAPL" style="width:100%"></p>
 <p><select id="fCountry"><option value="">كل البلدان</option></select>
-<select id="fHalal"><option value="">الحالة الشرعية: الكل</option><option value="ok">🟢 متوافق فقط</option><option value="mix">🟡 مختلف فيه</option><option value="no">🔴 غير متوافق</option></select>
+<select id="fHalal"><option value="">الحالة الشرعية: الكل</option><option value="ok">🟢 متوافق فقط</option><option value="mix">🟡 مختلف فيه</option><option value="no">🔴 غير متوافق</option><option value="unknown">⚪ يحتاج فحصًا</option></select>
 <select id="fDir"><option value="">اتجاه اليوم: الكل</option><option value="up">صاعد ▲</option><option value="down">هابط ▼</option></select>
 <input id="fMax" type="number" placeholder="أقصى سعر" style="width:110px">
 <button data-i="searchBtn" onclick="unifiedSearch()">بحث</button></p>
 <div id="searchOut" class="muted">نتائج البحث ستظهر هنا.</div></div>
 <div class="card" data-tab="halal"><h3 style="margin-top:0" data-i="calcTitle">🧮 حاسبة تطهير الأرباح وزكاة الأسهم</h3>
 <p class="muted" data-i="pCalc">التطهير: تبرّع بنسبة الدخل غير المتوافق من أرباحك. الزكاة: 2.5% من قيمة محفظتك عند تمام الحول وبلوغ النصاب.</p>
-<p><label>نسبة الدخل غير المتوافق %: </label><input id="purPct" type="number" oninput="calcPurify()" value="2" min="0" max="100" style="width:80px">
-<button onclick="calcPurify()">احسب</button></p>
+<p><label data-i="purPctLbl">نسبة الدخل غير المتوافق %: </label><input id="purPct" type="number" oninput="calcPurify()" value="2" min="0" max="100" style="width:80px">
+<button onclick="calcPurify()" data-i="calcBtn">احسب</button></p>
 <div id="purOut" class="muted"></div>
-<p><label>نطاق الحساب: </label><select id="calcScope" onchange="calcPurify()">
-<option value="all">على جميع الاستثمارات</option><option value="some">على استثمارات مختارة</option></select></p>
+<p><label data-i="scopeLbl">نطاق الحساب: </label><select id="calcScope" onchange="calcPurify()">
+<option value="all" data-i="scopeAll">على جميع الاستثمارات</option><option value="some" data-i="scopeSome">على استثمارات مختارة</option></select></p>
 <div id="calcPick"></div>
 <div id="allocOut" class="muted"></div>
 
-<h4>🌙 محفظة حلال نموذجية للمقارنة</h4>
+<h4 data-i="modelTitle">🌙 محفظة حلال نموذجية للمقارنة</h4>
 <div id="halalModel" class="muted">سلة متساوية من الأسهم الخضراء في السوق المختار — قارن أداءها اليوم بمحفظتك.</div></div>
 <div class="card" data-tab="ai"><h3 style="margin-top:0" data-i="aiTitle">🤖 مساعد ذكاء اصطناعي لتحليل السوق</h3>
 <p class="muted" data-i="pAI">اربط أداتك المفضلة بمفتاح API الخاص بك (يُحفظ في متصفحك فقط ولا يصلنا أبدًا)، أو انسخ التحليل الجاهز والصقه في أي محادثة ذكاء اصطناعي مجانًا.</p>
@@ -254,11 +254,11 @@ td:nth-child(1){width:38%!important}td:nth-child(2){width:15%!important}td:nth-c
 <button data-i="copyBtn" onclick="copyPrompt()">📋 نسخ التحليل لأي أداة</button>
 <div id="aiOut" style="margin-top:12px;white-space:pre-wrap"></div></div>
 <div class="card" data-tab="learn"><h3 style="margin-top:0" data-i="learn">🎓 تعلّم التداول خطوة بخطوة</h3>
-<div class="tip"><b>1) ما السهم؟</b> حصة صغيرة في ملكية شركة. إذا نجحت الشركة ارتفع سعر سهمك.</div>
-<div class="tip"><b>2) اشترِ منخفضًا وبع مرتفعًا:</b> الربح = (سعر البيع − سعر الشراء) × الكمية.</div>
-<div class="tip"><b>3) نوّع محفظتك:</b> لا تضع كل رصيدك في سهم واحد؛ وزّعه على شركات وبلدان مختلفة.</div>
-<div class="tip"><b>4) راقب المؤشر:</b> مؤشر السوق (مثل S&amp;P 500) يخبرك باتجاه السوق كله قبل اختيار سهم.</div>
-<div class="tip"><b>5) الصبر:</b> التداول الحقيقي استثمار طويل الأجل، لا مقامرة يومية. جرّب هنا أولًا بأموال افتراضية.</div>
+<div class="tip" data-i="tip1"><b>1) ما السهم؟</b> حصة صغيرة في ملكية شركة. إذا نجحت الشركة ارتفع سعر سهمك.</div>
+<div class="tip" data-i="tip2"><b>2) اشترِ منخفضًا وبع مرتفعًا:</b> الربح = (سعر البيع − سعر الشراء) × الكمية.</div>
+<div class="tip" data-i="tip3"><b>3) نوّع محفظتك:</b> لا تضع كل رصيدك في سهم واحد؛ وزّعه على شركات وبلدان مختلفة.</div>
+<div class="tip" data-i="tip4"><b>4) راقب المؤشر:</b> مؤشر السوق (مثل S&amp;P 500) يخبرك باتجاه السوق كله قبل اختيار سهم.</div>
+<div class="tip" data-i="tip5"><b>5) الصبر:</b> التداول الحقيقي استثمار طويل الأجل، لا مقامرة يومية. جرّب هنا أولًا بأموال افتراضية.</div>
 </div>
 <p class="muted" data-i="pDisc">لعبة تعليمية — الأسعار حقيقية من Yahoo Finance لكن التداول افتراضي بالكامل، ولا توجد أموال حقيقية. ليست نصيحة استثمارية.</p>
 </div>
@@ -344,7 +344,7 @@ let LANG=localStorage.getItem('bourseLang')||'ar';
 const I18N_EXT={"ar": {"phone": "📱 وضع الهاتف", "browser": "🖥️ وضع المتصفح", "tabMarket": "📈 السوق", "tabSearch": "🔎 البحث الموحّد", "tabHalal": "🕌 الاستثمار الحلال", "tabAI": "🤖 الذكاء الاصطناعي", "tabAccount": "👤 حسابي والصدارة", "tabLearn": "🎓 تعلّم", "halalTitle": "🕌 الاستثمار الحلال — فحص شرعي للأسهم", "accountTitle": "👤 حسابي", "searchTitle": "🔎 البحث الموحّد في جميع بورصات العالم", "calcTitle": "🧮 حاسبة تطهير الأرباح وزكاة الأسهم", "aiTitle": "🤖 مساعد ذكاء اصطناعي لتحليل السوق", "board": "🏆 لوحة الصدارة", "google": "🔵 الدخول بجوجل", "emailLink": "رابط دخول بالإيميل", "logout": "تسجيل الخروج", "searchBtn": "بحث", "analyze": "🔍 حلّل بالذكاء الاصطناعي", "copyBtn": "📋 نسخ التحليل لأي أداة"}, "en": {"phone": "📱 Phone mode", "browser": "🖥️ Browser mode", "tabMarket": "📈 Market", "tabSearch": "🔎 Unified search", "tabHalal": "🕌 Halal investing", "tabAI": "🤖 AI assistant", "tabAccount": "👤 Account & leaderboard", "tabLearn": "🎓 Learn", "halalTitle": "🕌 Halal investing — Sharia stock screening", "accountTitle": "👤 My account", "searchTitle": "🔎 Unified search across all world exchanges", "calcTitle": "🧮 Profit purification & zakat calculator", "aiTitle": "🤖 AI assistant for market analysis", "board": "🏆 Leaderboard", "google": "🔵 Sign in with Google", "emailLink": "Email sign-in link", "logout": "Sign out", "searchBtn": "Search", "analyze": "🔍 Analyze with AI", "copyBtn": "📋 Copy analysis for any tool"}, "fr": {"phone": "📱 Mode téléphone", "browser": "🖥️ Mode navigateur", "tabMarket": "📈 Marché", "tabSearch": "🔎 Recherche unifiée", "tabHalal": "🕌 Investissement halal", "tabAI": "🤖 Assistant IA", "tabAccount": "👤 Compte et classement", "tabLearn": "🎓 Apprendre", "halalTitle": "🕌 Investissement halal — filtrage charia", "accountTitle": "👤 Mon compte", "searchTitle": "🔎 Recherche unifiée sur toutes les bourses", "calcTitle": "🧮 Calculateur de purification et zakat", "aiTitle": "🤖 Assistant IA pour analyser le marché", "board": "🏆 Classement", "google": "🔵 Se connecter avec Google", "emailLink": "Lien de connexion par e-mail", "logout": "Se déconnecter", "searchBtn": "Rechercher", "analyze": "🔍 Analyser avec l’IA", "copyBtn": "📋 Copier l’analyse"}, "es": {"phone": "📱 Modo teléfono", "browser": "🖥️ Modo navegador", "tabMarket": "📈 Mercado", "tabSearch": "🔎 Búsqueda unificada", "tabHalal": "🕌 Inversión halal", "tabAI": "🤖 Asistente IA", "tabAccount": "👤 Cuenta y clasificación", "tabLearn": "🎓 Aprender", "halalTitle": "🕌 Inversión halal — filtro sharia", "accountTitle": "👤 Mi cuenta", "searchTitle": "🔎 Búsqueda unificada en todas las bolsas", "calcTitle": "🧮 Calculadora de purificación y zakat", "aiTitle": "🤖 Asistente IA de análisis", "board": "🏆 Clasificación", "google": "🔵 Entrar con Google", "emailLink": "Enlace por correo", "logout": "Salir", "searchBtn": "Buscar", "analyze": "🔍 Analizar con IA", "copyBtn": "📋 Copiar análisis"}, "de": {"phone": "📱 Handy-Modus", "browser": "🖥️ Browser-Modus", "tabMarket": "📈 Markt", "tabSearch": "🔎 Einheitliche Suche", "tabHalal": "🕌 Halal-Investieren", "tabAI": "🤖 KI-Assistent", "tabAccount": "👤 Konto & Rangliste", "tabLearn": "🎓 Lernen", "halalTitle": "🕌 Halal-Investieren — Scharia-Prüfung", "accountTitle": "👤 Mein Konto", "searchTitle": "🔎 Suche an allen Weltbörsen", "calcTitle": "🧮 Reinigungs- & Zakat-Rechner", "aiTitle": "🤖 KI-Marktanalyse", "board": "🏆 Rangliste", "google": "🔵 Mit Google anmelden", "emailLink": "E-Mail-Anmeldelink", "logout": "Abmelden", "searchBtn": "Suchen", "analyze": "🔍 Mit KI analysieren", "copyBtn": "📋 Analyse kopieren"}, "it": {"phone": "📱 Modalità telefono", "browser": "🖥️ Modalità browser", "tabMarket": "📈 Mercato", "tabSearch": "🔎 Ricerca unificata", "tabHalal": "🕌 Investimento halal", "tabAI": "🤖 Assistente IA", "tabAccount": "👤 Account e classifica", "tabLearn": "🎓 Impara", "halalTitle": "🕌 Investimento halal — screening sharia", "accountTitle": "👤 Il mio account", "searchTitle": "🔎 Ricerca in tutte le borse mondiali", "calcTitle": "🧮 Calcolatore purificazione e zakat", "aiTitle": "🤖 Assistente IA per l’analisi", "board": "🏆 Classifica", "google": "🔵 Accedi con Google", "emailLink": "Link via e-mail", "logout": "Esci", "searchBtn": "Cerca", "analyze": "🔍 Analizza con IA", "copyBtn": "📋 Copia analisi"}, "pt": {"phone": "📱 Modo telefone", "browser": "🖥️ Modo navegador", "tabMarket": "📈 Mercado", "tabSearch": "🔎 Busca unificada", "tabHalal": "🕌 Investimento halal", "tabAI": "🤖 Assistente IA", "tabAccount": "👤 Conta e ranking", "tabLearn": "🎓 Aprender", "halalTitle": "🕌 Investimento halal — triagem sharia", "accountTitle": "👤 Minha conta", "searchTitle": "🔎 Busca em todas as bolsas do mundo", "calcTitle": "🧮 Calculadora de purificação e zakat", "aiTitle": "🤖 Assistente IA de análise", "board": "🏆 Ranking", "google": "🔵 Entrar com Google", "emailLink": "Link por e-mail", "logout": "Sair", "searchBtn": "Buscar", "analyze": "🔍 Analisar com IA", "copyBtn": "📋 Copiar análise"}, "ru": {"phone": "📱 Режим телефона", "browser": "🖥️ Режим браузера", "tabMarket": "📈 Рынок", "tabSearch": "🔎 Единый поиск", "tabHalal": "🕌 Халяль-инвестиции", "tabAI": "🤖 ИИ-ассистент", "tabAccount": "👤 Аккаунт и рейтинг", "tabLearn": "🎓 Обучение", "halalTitle": "🕌 Халяль-инвестиции — шариатский скрининг", "accountTitle": "👤 Мой аккаунт", "searchTitle": "🔎 Поиск по всем биржам мира", "calcTitle": "🧮 Калькулятор очищения и закята", "aiTitle": "🤖 ИИ-анализ рынка", "board": "🏆 Рейтинг", "google": "🔵 Войти через Google", "emailLink": "Ссылка по e-mail", "logout": "Выйти", "searchBtn": "Поиск", "analyze": "🔍 Анализ с ИИ", "copyBtn": "📋 Копировать анализ"}, "zh": {"phone": "📱 手机模式", "browser": "🖥️ 浏览器模式", "tabMarket": "📈 市场", "tabSearch": "🔎 统一搜索", "tabHalal": "🕌 清真投资", "tabAI": "🤖 AI助手", "tabAccount": "👤 账户与排行榜", "tabLearn": "🎓 学习", "halalTitle": "🕌 清真投资 — 伊斯兰筛选", "accountTitle": "👤 我的账户", "searchTitle": "🔎 搜索全球所有交易所", "calcTitle": "🧮 利润净化与天课计算器", "aiTitle": "🤖 AI市场分析助手", "board": "🏆 排行榜", "google": "🔵 用Google登录", "emailLink": "邮箱登录链接", "logout": "退出", "searchBtn": "搜索", "analyze": "🔍 用AI分析", "copyBtn": "📋 复制分析"}, "ja": {"phone": "📱 スマホモード", "browser": "🖥️ ブラウザモード", "tabMarket": "📈 市場", "tabSearch": "🔎 統合検索", "tabHalal": "🕌 ハラール投資", "tabAI": "🤖 AIアシスタント", "tabAccount": "👤 アカウントとランキング", "tabLearn": "🎓 学ぶ", "halalTitle": "🕌 ハラール投資 — シャリーア審査", "accountTitle": "👤 マイアカウント", "searchTitle": "🔎 世界の全取引所を検索", "calcTitle": "🧮 浄化・ザカート計算機", "aiTitle": "🤖 AI市場分析", "board": "🏆 ランキング", "google": "🔵 Googleでログイン", "emailLink": "メールリンク", "logout": "ログアウト", "searchBtn": "検索", "analyze": "🔍 AIで分析", "copyBtn": "📋 分析をコピー"}, "ko": {"phone": "📱 휴대폰 모드", "browser": "🖥️ 브라우저 모드", "tabMarket": "📈 시장", "tabSearch": "🔎 통합 검색", "tabHalal": "🕌 할랄 투자", "tabAI": "🤖 AI 도우미", "tabAccount": "👤 계정 및 순위", "tabLearn": "🎓 배우기", "halalTitle": "🕌 할랄 투자 — 샤리아 심사", "accountTitle": "👤 내 계정", "searchTitle": "🔎 전 세계 거래소 통합 검색", "calcTitle": "🧮 정화·자카트 계산기", "aiTitle": "🤖 AI 시장 분석", "board": "🏆 순위표", "google": "🔵 Google로 로그인", "emailLink": "이메일 로그인 링크", "logout": "로그아웃", "searchBtn": "검색", "analyze": "🔍 AI로 분석", "copyBtn": "📋 분석 복사"}, "hi": {"phone": "📱 फ़ोन मोड", "browser": "🖥️ ब्राउज़र मोड", "tabMarket": "📈 बाज़ार", "tabSearch": "🔎 एकीकृत खोज", "tabHalal": "🕌 हलाल निवेश", "tabAI": "🤖 AI सहायक", "tabAccount": "👤 खाता और रैंकिंग", "tabLearn": "🎓 सीखें", "halalTitle": "🕌 हलाल निवेश — शरिया जाँच", "accountTitle": "👤 मेरा खाता", "searchTitle": "🔎 दुनिया के सभी बाज़ारों में खोज", "calcTitle": "🧮 शुद्धिकरण व ज़कात कैलकुलेटर", "aiTitle": "🤖 AI बाज़ार विश्लेषण", "board": "🏆 रैंकिंग", "google": "🔵 Google से प्रवेश", "emailLink": "ईमेल लिंक", "logout": "लॉगआउट", "searchBtn": "खोजें", "analyze": "🔍 AI से विश्लेषण", "copyBtn": "📋 विश्लेषण कॉपी"}, "tr": {"phone": "📱 Telefon modu", "browser": "🖥️ Tarayıcı modu", "tabMarket": "📈 Piyasa", "tabSearch": "🔎 Birleşik arama", "tabHalal": "🕌 Helal yatırım", "tabAI": "🤖 Yapay zekâ", "tabAccount": "👤 Hesap ve sıralama", "tabLearn": "🎓 Öğren", "halalTitle": "🕌 Helal yatırım — şeriat taraması", "accountTitle": "👤 Hesabım", "searchTitle": "🔎 Tüm dünya borsalarında arama", "calcTitle": "🧮 Arındırma ve zekât hesaplayıcı", "aiTitle": "🤖 Yapay zekâ piyasa analizi", "board": "🏆 Sıralama", "google": "🔵 Google ile giriş", "emailLink": "E-posta giriş bağlantısı", "logout": "Çıkış", "searchBtn": "Ara", "analyze": "🔍 Yapay zekâ ile analiz", "copyBtn": "📋 Analizi kopyala"}, "fa": {"phone": "📱 حالت تلفن", "browser": "🖥️ حالت مرورگر", "tabMarket": "📈 بازار", "tabSearch": "🔎 جستجوی یکپارچه", "tabHalal": "🕌 سرمایه‌گذاری حلال", "tabAI": "🤖 دستیار هوش مصنوعی", "tabAccount": "👤 حساب و رتبه‌بندی", "tabLearn": "🎓 یادگیری", "halalTitle": "🕌 سرمایه‌گذاری حلال — بررسی شرعی", "accountTitle": "👤 حساب من", "searchTitle": "🔎 جستجو در همه بورس‌های جهان", "calcTitle": "🧮 ماشین‌حساب تطهیر و زکات", "aiTitle": "🤖 تحلیل بازار با هوش مصنوعی", "board": "🏆 رتبه‌بندی", "google": "🔵 ورود با گوگل", "emailLink": "پیوند ورود ایمیلی", "logout": "خروج", "searchBtn": "جستجو", "analyze": "🔍 تحلیل با هوش مصنوعی", "copyBtn": "📋 کپی تحلیل"}, "ur": {"phone": "📱 فون موڈ", "browser": "🖥️ براؤزر موڈ", "tabMarket": "📈 مارکیٹ", "tabSearch": "🔎 متحدہ تلاش", "tabHalal": "🕌 حلال سرمایہ کاری", "tabAI": "🤖 AI معاون", "tabAccount": "👤 اکاؤنٹ اور درجہ بندی", "tabLearn": "🎓 سیکھیں", "halalTitle": "🕌 حلال سرمایہ کاری — شرعی جانچ", "accountTitle": "👤 میرا اکاؤنٹ", "searchTitle": "🔎 دنیا کی تمام مارکیٹوں میں تلاش", "calcTitle": "🧮 تطہیر و زکاۃ کیلکولیٹر", "aiTitle": "🤖 AI مارکیٹ تجزیہ", "board": "🏆 درجہ بندی", "google": "🔵 گوگل سے داخلہ", "emailLink": "ای میل لنک", "logout": "لاگ آؤٹ", "searchBtn": "تلاش", "analyze": "🔍 AI سے تجزیہ", "copyBtn": "📋 تجزیہ کاپی"}, "nl": {"phone": "📱 Telefoonmodus", "browser": "🖥️ Browsermodus", "tabMarket": "📈 Markt", "tabSearch": "🔎 Uniform zoeken", "tabHalal": "🕌 Halal beleggen", "tabAI": "🤖 AI-assistent", "tabAccount": "👤 Account & ranglijst", "tabLearn": "🎓 Leren", "halalTitle": "🕌 Halal beleggen — sharia-screening", "accountTitle": "👤 Mijn account", "searchTitle": "🔎 Zoeken op alle wereldbeurzen", "calcTitle": "🧮 Zuiverings- & zakatcalculator", "aiTitle": "🤖 AI-marktanalyse", "board": "🏆 Ranglijst", "google": "🔵 Inloggen met Google", "emailLink": "E-maillink", "logout": "Uitloggen", "searchBtn": "Zoeken", "analyze": "🔍 Analyseren met AI", "copyBtn": "📋 Analyse kopiëren"}, "pl": {"phone": "📱 Tryb telefonu", "browser": "🖥️ Tryb przeglądarki", "tabMarket": "📈 Rynek", "tabSearch": "🔎 Wyszukiwanie łączne", "tabHalal": "🕌 Inwestowanie halal", "tabAI": "🤖 Asystent AI", "tabAccount": "👤 Konto i ranking", "tabLearn": "🎓 Nauka", "halalTitle": "🕌 Inwestowanie halal — screening szariatu", "accountTitle": "👤 Moje konto", "searchTitle": "🔎 Szukaj na wszystkich giełdach", "calcTitle": "🧮 Kalkulator oczyszczenia i zakatu", "aiTitle": "🤖 Analiza rynku AI", "board": "🏆 Ranking", "google": "🔵 Zaloguj przez Google", "emailLink": "Link e-mail", "logout": "Wyloguj", "searchBtn": "Szukaj", "analyze": "🔍 Analizuj z AI", "copyBtn": "📋 Kopiuj analizę"}, "id": {"phone": "📱 Mode telepon", "browser": "🖥️ Mode browser", "tabMarket": "📈 Pasar", "tabSearch": "🔎 Pencarian terpadu", "tabHalal": "🕌 Investasi halal", "tabAI": "🤖 Asisten AI", "tabAccount": "👤 Akun & peringkat", "tabLearn": "🎓 Belajar", "halalTitle": "🕌 Investasi halal — penyaringan syariah", "accountTitle": "👤 Akun saya", "searchTitle": "🔎 Cari di semua bursa dunia", "calcTitle": "🧮 Kalkulator penyucian & zakat", "aiTitle": "🤖 Analisis pasar AI", "board": "🏆 Peringkat", "google": "🔵 Masuk dengan Google", "emailLink": "Tautan email", "logout": "Keluar", "searchBtn": "Cari", "analyze": "🔍 Analisis dengan AI", "copyBtn": "📋 Salin analisis"}, "vi": {"phone": "📱 Chế độ điện thoại", "browser": "🖥️ Chế độ trình duyệt", "tabMarket": "📈 Thị trường", "tabSearch": "🔎 Tìm kiếm hợp nhất", "tabHalal": "🕌 Đầu tư halal", "tabAI": "🤖 Trợ lý AI", "tabAccount": "👤 Tài khoản & xếp hạng", "tabLearn": "🎓 Học", "halalTitle": "🕌 Đầu tư halal — sàng lọc Sharia", "accountTitle": "👤 Tài khoản của tôi", "searchTitle": "🔎 Tìm trên mọi sàn thế giới", "calcTitle": "🧮 Máy tính thanh lọc & zakat", "aiTitle": "🤖 Phân tích thị trường AI", "board": "🏆 Bảng xếp hạng", "google": "🔵 Đăng nhập Google", "emailLink": "Liên kết email", "logout": "Đăng xuất", "searchBtn": "Tìm", "analyze": "🔍 Phân tích bằng AI", "copyBtn": "📋 Sao chép phân tích"}, "sv": {"phone": "📱 Telefonläge", "browser": "🖥️ Webbläsarläge", "tabMarket": "📈 Marknad", "tabSearch": "🔎 Enhetlig sökning", "tabHalal": "🕌 Halalinvestering", "tabAI": "🤖 AI-assistent", "tabAccount": "👤 Konto & topplista", "tabLearn": "🎓 Lär", "halalTitle": "🕌 Halalinvestering — sharia-screening", "accountTitle": "👤 Mitt konto", "searchTitle": "🔎 Sök på alla världsbörser", "calcTitle": "🧮 Renings- & zakatkalkylator", "aiTitle": "🤖 AI-marknadsanalys", "board": "🏆 Topplista", "google": "🔵 Logga in med Google", "emailLink": "E-postlänk", "logout": "Logga ut", "searchBtn": "Sök", "analyze": "🔍 Analysera med AI", "copyBtn": "📋 Kopiera analys"}};
 for(const l in I18N_EXT)Object.assign(I18N[l]||{},I18N_EXT[l]);
 
-const I18N_EXT2={"ar": {"pScreen": "اضغط على أي سهم لعرض رسمه البياني والتداول عليه. الأسعار تُحدّث تلقائيًا كل دقيقة من بيانات السوق الحقيقية (قد تتأخر قليلًا عن البث المباشر).", "pHalal": "كثير من المستثمرين يريدون الاستثمار بشرط ألا يخالف نشاط الشركة الشريعة: لا خمور، لا قمار، لا لحم خنزير، لا بنوك ربوية، ولا شركات تعتاش على الحروب وصناعة السلاح. هذا الفحص التعليمي صارم بلا أي هامش تراخٍ: أي دخل محرّم أو دين ربوي مهما صغُرت نسبته يُخرج الشركة من التوافق.", "pFatwa": "⚠️ فحص تعليمي مبسّط وليس فتوى — تحقق دائمًا من مصدر شرعي موثوق قبل الاستثمار الحقيقي، ولا تنسَ تطهير الأرباح من أي نسبة دخل غير متوافق وزكاة الأسهم.", "pAuth": "سجّل بضغطة واحدة بجوجل أو بالإيميل، ومحفظتك هتتحفظ وتفتح معاك من أي جهاز، وتظهر في لوحة الصدارة.", "pSearch": "ابحث وصفِّ عبر كل البورصات دفعة واحدة، واضغط أي نتيجة للانتقال لبورصتها والتداول عليها.", "pCalc": "التطهير: تبرّع بنسبة الدخل غير المتوافق من أرباحك. الزكاة: 2.5% من قيمة محفظتك عند تمام الحول وبلوغ النصاب.", "pAI": "اربط أداتك المفضلة بمفتاح API الخاص بك (يُحفظ في متصفحك فقط ولا يصلنا أبدًا)، أو انسخ التحليل الجاهز والصقه في أي محادثة ذكاء اصطناعي مجانًا.", "pDisc": "لعبة تعليمية — الأسعار حقيقية من Yahoo Finance لكن التداول افتراضي بالكامل، ولا توجد أموال حقيقية. ليست نصيحة استثمارية.", "pHalalInfo": "فعّل الخيار لتصفية الشاشة، واضغط أي سهم لعرض تفاصيل فحصه الشرعي هنا.", "pSettings": "الإعدادات المتقدمة مخفية داخل أقسامها — افتحها عند الحاجة فقط"}, "en": {"pScreen": "Tap any stock to see its chart and trade it. Prices update every minute from real market data (may be slightly delayed).", "pHalal": "Many investors want to invest only if the company does not violate Sharia: no alcohol, gambling, pork, interest-based banks, or companies living off wars and weapons. This educational screening is strict with zero tolerance: any haram income or interest debt, however small, disqualifies a company.", "pFatwa": "⚠️ Simplified educational screening, not a fatwa — always verify with a trusted Sharia source before real investing, and remember profit purification and zakat on shares.", "pAuth": "Sign in with one tap via Google or email; your portfolio is saved, opens on any device, and appears on the leaderboard.", "pSearch": "Search and filter across all exchanges at once; tap any result to jump to its exchange and trade it.", "pCalc": "Purification: donate the non-compliant income share of your profit. Zakat: 2.5% of your portfolio value after a full lunar year above nisab.", "pAI": "Connect your favorite tool with your own API key (stored only in your browser, never reaches us), or copy the ready analysis and paste it into any AI chat for free.", "pDisc": "Educational game — prices are real from Yahoo Finance but trading is fully virtual, no real money. Not investment advice.", "pHalalInfo": "Enable the option to filter the board, and tap any stock to see its Sharia screening details here.", "pSettings": "Advanced settings are hidden inside their sections — open them only when needed"}, "fr": {"pScreen": "Touchez une action pour voir son graphique et la négocier. Les prix se mettent à jour chaque minute (léger délai possible).", "pHalal": "Beaucoup d’investisseurs veulent investir sans violer la charia : pas d’alcool, de jeux d’argent, de porc, de banques à intérêts, ni d’entreprises vivant des guerres et des armes. Ce filtrage éducatif applique des critères connus (AAOIFI) : activité principale halal, revenu haram < 5 %, dette à intérêts < 30 %.", "pFatwa": "⚠️ Filtrage éducatif simplifié, pas une fatwa — vérifiez toujours auprès d’une source fiable avant d’investir réellement.", "pAuth": "Connectez-vous en un clic via Google ou e-mail ; votre portefeuille est sauvegardé et apparaît au classement.", "pSearch": "Recherchez et filtrez sur toutes les bourses à la fois ; touchez un résultat pour y négocier.", "pCalc": "Purification : donnez la part de revenu non conforme. Zakat : 2,5 % de la valeur du portefeuille après une année lunaire.", "pAI": "Connectez votre outil avec votre clé API (stockée dans votre navigateur uniquement), ou copiez l’analyse dans n’importe quel chat IA gratuitement.", "pDisc": "Jeu éducatif — prix réels de Yahoo Finance, trading entièrement virtuel, sans argent réel. Pas un conseil en investissement.", "pHalalInfo": "Activez l’option pour filtrer, et touchez une action pour voir son filtrage charia.", "pSettings": "Les réglages avancés sont cachés dans leurs sections — ouvrez-les au besoin"}};
+const I18N_EXT2={"ar": {"pScreen": "اضغط على أي سهم لعرض رسمه البياني والتداول عليه. الأسعار تُحدّث تلقائيًا كل دقيقة من بيانات السوق الحقيقية (قد تتأخر قليلًا عن البث المباشر).", "pHalal": "كثير من المستثمرين يريدون الاستثمار بشرط ألا يخالف نشاط الشركة الشريعة: لا خمور، لا قمار، لا لحم خنزير، لا بنوك ربوية، ولا شركات تعتاش على الحروب وصناعة السلاح. هذا الفحص التعليمي صارم بلا أي هامش تراخٍ: أي دخل محرّم أو دين ربوي مهما صغُرت نسبته يُخرج الشركة من التوافق.", "pFatwa": "⚠️ فحص تعليمي مبسّط وليس فتوى — تحقق دائمًا من مصدر شرعي موثوق قبل الاستثمار الحقيقي، ولا تنسَ تطهير الأرباح من أي نسبة دخل غير متوافق وزكاة الأسهم.", "pAuth": "سجّل بضغطة واحدة بجوجل أو بالإيميل، ومحفظتك هتتحفظ وتفتح معاك من أي جهاز، وتظهر في لوحة الصدارة.", "pSearch": "ابحث وصفِّ عبر كل البورصات دفعة واحدة، واضغط أي نتيجة للانتقال لبورصتها والتداول عليها.", "pCalc": "التطهير: تبرّع بنسبة الدخل غير المتوافق من أرباحك. الزكاة: 2.5% من قيمة محفظتك عند تمام الحول وبلوغ النصاب.", "pAI": "اربط أداتك المفضلة بمفتاح API الخاص بك (يُحفظ في متصفحك فقط ولا يصلنا أبدًا)، أو انسخ التحليل الجاهز والصقه في أي محادثة ذكاء اصطناعي مجانًا.", "pDisc": "لعبة تعليمية — الأسعار حقيقية من Yahoo Finance لكن التداول افتراضي بالكامل، ولا توجد أموال حقيقية. ليست نصيحة استثمارية.", "pHalalInfo": "فعّل الخيار لتصفية الشاشة، واضغط أي سهم لعرض تفاصيل فحصه الشرعي هنا.", "pSettings": "الإعدادات المتقدمة مخفية داخل أقسامها — افتحها عند الحاجة فقط"}, "en": {"pScreen": "Tap any stock to see its chart and trade it. Prices update every minute from real market data (may be slightly delayed).", "pHalal": "Many investors want to invest only if the company does not violate Sharia: no alcohol, gambling, pork, interest-based banks, or companies living off wars and weapons. This educational screening is strict with zero tolerance: any haram income or interest debt, however small, disqualifies a company.", "pFatwa": "⚠️ Simplified educational screening, not a fatwa — always verify with a trusted Sharia source before real investing, and remember profit purification and zakat on shares.", "pAuth": "Sign in with one tap via Google or email; your portfolio is saved, opens on any device, and appears on the leaderboard.", "pSearch": "Search and filter across all exchanges at once; tap any result to jump to its exchange and trade it.", "pCalc": "Purification: donate the non-compliant income share of your profit. Zakat: 2.5% of your portfolio value after a full lunar year above nisab.", "pAI": "Connect your favorite tool with your own API key (stored only in your browser, never reaches us), or copy the ready analysis and paste it into any AI chat for free.", "pDisc": "Educational game — prices are real from Yahoo Finance but trading is fully virtual, no real money. Not investment advice.", "pHalalInfo": "Enable the option to filter the board, and tap any stock to see its Sharia screening details here.", "pSettings": "Advanced settings are hidden inside their sections — open them only when needed"}, "fr": {"pScreen": "Touchez une action pour voir son graphique et la négocier. Les prix se mettent à jour chaque minute (léger délai possible).", "pHalal": "Beaucoup d’investisseurs veulent investir sans violer la charia : pas d’alcool, de jeux d’argent, de porc, de banques à intérêts, ni d’entreprises vivant des guerres et des armes. Ce filtrage éducatif est strict, tolérance zéro : tout revenu haram ou dette à intérêts, même minime, disqualifie l’entreprise — aucun seuil de 5 % ni de 30 % chez nous.", "pFatwa": "⚠️ Filtrage éducatif simplifié, pas une fatwa — vérifiez toujours auprès d’une source fiable avant d’investir réellement.", "pAuth": "Connectez-vous en un clic via Google ou e-mail ; votre portefeuille est sauvegardé et apparaît au classement.", "pSearch": "Recherchez et filtrez sur toutes les bourses à la fois ; touchez un résultat pour y négocier.", "pCalc": "Purification : donnez la part de revenu non conforme. Zakat : 2,5 % de la valeur du portefeuille après une année lunaire.", "pAI": "Connectez votre outil avec votre clé API (stockée dans votre navigateur uniquement), ou copiez l’analyse dans n’importe quel chat IA gratuitement.", "pDisc": "Jeu éducatif — prix réels de Yahoo Finance, trading entièrement virtuel, sans argent réel. Pas un conseil en investissement.", "pHalalInfo": "Activez l’option pour filtrer, et touchez une action pour voir son filtrage charia.", "pSettings": "Les réglages avancés sont cachés dans leurs sections — ouvrez-les au besoin"}};
 for(const l in I18N)Object.assign(I18N[l],I18N_EXT2.en,I18N_EXT2[l]||{});
 
 Object.assign(I18N.ar,{gameTitle:'📈 لعبة البورصة',mainMenu:'القائمة الرئيسية'});Object.assign(I18N.en,{gameTitle:'📈 Stock Market Game',mainMenu:'Main menu'});Object.assign(I18N.fr,{gameTitle:'📈 Jeu de la Bourse',mainMenu:'Menu principal'});
@@ -352,8 +352,21 @@ Object.assign(I18N.ar,{gameTitle:'📈 لعبة البورصة',mainMenu:'الق
 Object.assign(I18N.ar,{subtitle:'أسعار حقيقية من 50 بورصة عالمية - رصيد افتراضي ألف دولار - 20 لغة'});Object.assign(I18N.en,{subtitle:'Real prices from 50 world exchanges - $1,000 virtual balance - 20 languages'});Object.assign(I18N.fr,{subtitle:'Prix réels de 50 bourses mondiales - solde virtuel 1 000 $ - 20 langues'});
 
 Object.assign(I18N.ar,{displayLbl:'العرض:'});Object.assign(I18N.en,{displayLbl:'Display:'});Object.assign(I18N.fr,{displayLbl:'Affichage :'});
+
+const I18N_EXT3={
+ar:{halalOnlyLbl:'إظهار الأسهم المتوافقة بصرامة فقط',purPctLbl:'نسبة الدخل غير المتوافق %: ',calcBtn:'احسب',scopeLbl:'نطاق الحساب: ',scopeAll:'على جميع الاستثمارات',scopeSome:'على استثمارات مختارة',modelTitle:'🌙 محفظة حلال نموذجية للمقارنة',
+tip1:'1) ما السهم؟ حصة صغيرة في ملكية شركة. إذا نجحت الشركة ارتفع سعر سهمك.',tip2:'2) اشترِ منخفضًا وبع مرتفعًا: الربح = (سعر البيع − سعر الشراء) × الكمية.',tip3:'3) نوّع محفظتك: لا تضع كل رصيدك في سهم واحد؛ وزّعه على شركات وبلدان مختلفة.',tip4:'4) راقب المؤشر: مؤشر السوق يخبرك باتجاه السوق كله قبل اختيار سهم.',tip5:'5) الصبر: التداول الحقيقي استثمار طويل الأجل، لا مقامرة يومية. جرّب هنا أولًا بأموال افتراضية.'},
+en:{halalOnlyLbl:'Show strictly compliant stocks only',purPctLbl:'Non-compliant income %: ',calcBtn:'Calculate',scopeLbl:'Calculation scope: ',scopeAll:'All investments',scopeSome:'Selected investments',modelTitle:'🌙 Model halal portfolio for comparison',
+tip1:'1) What is a share? A small slice of ownership in a company. If it succeeds, your share price rises.',tip2:'2) Buy low, sell high: profit = (sell price − buy price) × quantity.',tip3:'3) Diversify: do not put all your balance in one stock; spread it across companies and countries.',tip4:'4) Watch the index: it tells you the whole market direction before picking a stock.',tip5:'5) Patience: real trading is long-term investing, not daily gambling. Practice here first with virtual money.'},
+fr:{halalOnlyLbl:'Afficher uniquement les actions strictement conformes',purPctLbl:'Revenu non conforme % : ',calcBtn:'Calculer',scopeLbl:'Portée du calcul : ',scopeAll:'Tous les investissements',scopeSome:'Investissements choisis',modelTitle:'🌙 Portefeuille halal modèle',
+tip1:'1) Qu’est-ce qu’une action ? Une petite part de propriété d’une entreprise.',tip2:'2) Achetez bas, vendez haut : profit = (prix de vente − prix d’achat) × quantité.',tip3:'3) Diversifiez : répartissez entre entreprises et pays.',tip4:'4) Surveillez l’indice : il indique la direction du marché entier.',tip5:'5) Patience : investir est un projet de long terme, pas un pari quotidien.'}};
+for(const l in I18N)Object.assign(I18N[l],I18N_EXT3.en,I18N_EXT3[l]||{});
+const CRITERIA={
+ar:`<b style="color:#e8bc67">معايير الفحص الصارمة (بلا أي هامش تراخٍ):</b><br>🟢 <b>متوافق بصرامة:</b> النشاط حلال بالكامل، وصفر دخل محرّم مهما صغُرت نسبته، وصفر ديون أو ودائع ربوية، وصفر تعرّض لأي نشاط محرّم — لا حد 5% ولا 30% عندنا.<br>🟡 <b>مشكوك:</b> أي نسبة دخل محرّم أو دين ربوي أو تعرّض جزئي مهما كانت بسيطة تُخرج الشركة من «المتوافق» فورًا.<br>🔴 <b>غير متوافق:</b> النشاط الأساسي محرّم (بنك/تأمين تقليدي، خمور، قمار).<br>⚪ <b>يحتاج فحصًا:</b> لا دليل موثّق عندنا على الصفر الكامل — لا نحكم بالتوافق حتى يُفحص من مصدر شرعي موثوق.<br>⚠️ تصنيف تعليمي مبسّط، وليس فتوى ولا بديلًا عن هيئة شرعية معتمدة قبل أي استثمار حقيقي.`,
+en:`<b style="color:#e8bc67">Strict screening criteria (zero tolerance):</b><br>🟢 <b>Strictly compliant:</b> fully halal activity, zero haram income however small, zero interest debt or deposits, zero exposure to any haram activity — no 5% or 30% threshold here.<br>🟡 <b>Doubtful:</b> any haram income, interest debt or partial exposure, however small, immediately disqualifies it.<br>🔴 <b>Non-compliant:</b> core activity is haram (conventional bank/insurance, alcohol, gambling).<br>⚪ <b>Needs screening:</b> no verified evidence of complete zero — we do not call it compliant until checked by a trusted Sharia source.<br>⚠️ Simplified educational classification, not a fatwa and no substitute for an accredited Sharia board before real investing.`,
+fr:`<b style="color:#e8bc67">Critères stricts (tolérance zéro) :</b><br>🟢 <b>Conforme (strict) :</b> activité entièrement halal, zéro revenu haram même minime, zéro dette ou dépôt à intérêts, zéro exposition haram — aucun seuil de 5 % ni de 30 % chez nous.<br>🟡 <b>Douteux :</b> tout revenu haram, dette à intérêts ou exposition partielle, même minime, disqualifie immédiatement.<br>🔴 <b>Non conforme :</b> activité principale haram (banque/assurance conventionnelle, alcool, jeux d’argent).<br>⚪ <b>À vérifier :</b> aucune preuve vérifiée du zéro complet — nous ne le déclarons pas conforme avant vérification par une source fiable.<br>⚠️ Classification éducative simplifiée, pas une fatwa.`};
 function applyLang(){const t=I18N[LANG]||I18N.ar;document.documentElement.lang=LANG;document.documentElement.dir=t.dir;
- document.querySelectorAll('[data-i]').forEach(e=>{if(t[e.dataset.i])e.textContent=t[e.dataset.i]});}
+ document.querySelectorAll('[data-i]').forEach(e=>{if(t[e.dataset.i])e.textContent=t[e.dataset.i]});const cb=document.getElementById('criteriaBox');if(cb)cb.innerHTML=CRITERIA[LANG]||CRITERIA.en;const fh=document.getElementById('fHalal');if(fh&&fh.options.length>=5){const L=(typeof BADGE_LBL!=='undefined'?(BADGE_LBL[LANG]||BADGE_LBL.en):null);if(L){fh.options[0].text=LANG==='ar'?'الحالة الشرعية: الكل':LANG==='fr'?'Statut charia : tous':'Sharia status: all';fh.options[1].text='🟢 '+L.ok;fh.options[2].text='🟡 '+L.mix;fh.options[3].text='🔴 '+L.no;fh.options[4].text='⚪ '+L.unknown;}}}
 
 let country=Object.keys(MARKETS).find(k=>k.includes("NASDAQ")),prices={},selected=null,history={};
 let state=JSON.parse(localStorage.getItem('bourseGame')||'{"cash":1000,"hold":{}}');
@@ -365,17 +378,17 @@ async function quote(sym){
  const mk=host=>`https://${host}.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?range=1d&interval=5m`;
  const tries=['https://api.allorigins.win/raw?url='+encodeURIComponent(mk('query2')),
   'https://api.allorigins.win/raw?url='+encodeURIComponent(mk('query1')),mk('query2')];
- for(const u of tries){try{const r=await fetch(u);if(!r.ok)continue;const j=await r.json();
+ for(const u of tries){try{const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),8000);const r=await fetch(u,{signal:ctl.signal});clearTimeout(to);if(!r.ok)continue;const j=await r.json();
   const res=j.chart.result[0],m=res.meta,closes=(res.indicators.quote[0].close||[]).filter(x=>x!=null);
   return{price:m.regularMarketPrice,prev:m.chartPreviousClose||m.previousClose,closes};}catch(e){}}
  return null;
 }
 async function refresh(){
  const M=MARKETS[country];$('indexName').textContent=M.indexName;
- const idx=await quote(M.index);
- if(idx){const ch=(idx.price-idx.prev)/idx.prev*100;
-  $('indexVal').innerHTML=`${idx.price.toLocaleString('en-US',{maximumFractionDigits:2})} <span class="${ch>=0?'up':'down'}">${ch>=0?'▲':'▼'} ${Math.abs(ch).toFixed(2)}%</span>`;}
- await Promise.all(M.stocks.map(async([sym])=>{const q=await quote(sym);if(q){prices[sym]=q;history[sym]=q.closes;}}));
+ render();
+ const idxP=quote(M.index).then(idx=>{if(idx){const ch=(idx.price-idx.prev)/idx.prev*100;
+  $('indexVal').innerHTML=`${idx.price.toLocaleString('en-US',{maximumFractionDigits:2})} <span class="${ch>=0?'up':'down'}">${ch>=0?'▲':'▼'} ${Math.abs(ch).toFixed(2)}%</span>`;}});
+ await Promise.all([idxP,...M.stocks.map(async([sym])=>{const q=await quote(sym);if(q){prices[sym]=q;history[sym]=q.closes;render();}})]);
  $('updated').textContent=(LANG==='ar'?'آخر تحديث: ':'Updated: ')+new Date().toLocaleTimeString(LANG);try{localStorage.setItem('bourseCache',JSON.stringify({p:prices,h:history}));}catch(e){}
  render();
 }
@@ -392,10 +405,10 @@ function dispName(sym,name){return LANG==='ar'?name:(EN_NAMES[sym]||sym.split('.
 function render(){
  const M=MARKETS[country];let tb=$('rows');tb.innerHTML='';
  for(const [sym,name] of M.stocks){if($('halalOnly')&&$('halalOnly').checked&&(HALAL[sym]||[])[0]!=='ok')continue;const q=prices[sym];const tr=document.createElement('tr');
-  tr.className='stock'+(selected===sym?' sel':'');tr.onclick=()=>{selected=sym;const hh=HALAL[sym];if(hh)$('halalInfo').innerHTML=`<b>${name} (${sym})</b> — ${HALAL_BADGE[hh[0]]}<br>${hh[1]}`;render()};
+  tr.className='stock'+(selected===sym?' sel':'');tr.onclick=()=>{selected=sym;const hh=HALAL[sym];if(hh)$('halalInfo').innerHTML=`<b>${dispName(sym,name)} (${sym})</b> — ${halalBadge(hh[0])}<br>${LANG==='ar'?hh[1]:(hh[0]==='ok'?'Islamic bank — Sharia-based model.':hh[0]==='no'?'Core activity is non-compliant under the strict zero-tolerance rule.':hh[0]==='mix'?'Doubtful under strict zero tolerance: any haram income or interest debt, however small, disqualifies it.':'Needs screening: no verified evidence of zero haram income and zero interest debt, so we do not call it compliant.')}`;render()};
   if(q){const ch=(q.price-q.prev)/q.prev*100;
-   tr.innerHTML=`<td>${dispName(sym,name)} ${HALAL_BADGE[(HALAL[sym]||['unknown'])[0]]}</td><td>${sym}</td><td><b>${fmt(q.price)}</b></td><td class="${ch>=0?'up':'down'}">${ch>=0?'▲':'▼'} ${Math.abs(ch).toFixed(2)}%</td><td>${state.hold[sym]||0}</td>`;}
-  else tr.innerHTML=`<td>${dispName(sym,name)} ${HALAL_BADGE[(HALAL[sym]||['unknown'])[0]]}</td><td>${sym}</td><td colspan="3" class="muted">…</td>`;
+   tr.innerHTML=`<td>${dispName(sym,name)} ${halalBadge((HALAL[sym]||['unknown'])[0])}</td><td>${sym}</td><td><b>${fmt(q.price)}</b></td><td class="${ch>=0?'up':'down'}">${ch>=0?'▲':'▼'} ${Math.abs(ch).toFixed(2)}%</td><td>${state.hold[sym]||0}</td>`;}
+  else tr.innerHTML=`<td>${dispName(sym,name)} ${halalBadge((HALAL[sym]||['unknown'])[0])}</td><td>${sym}</td><td colspan="3" class="muted">…</td>`;
   tb.appendChild(tr);}
  let holdings=0,ph='';
  for(const sym in state.hold){if(state.hold[sym]>0&&prices[sym]){const v=state.hold[sym]*priceUSD(sym);holdings+=v;
@@ -447,23 +460,25 @@ langSel.value=LANG;langSel.onchange=()=>{LANG=langSel.value;localStorage.setItem
 applyLang();
 
 const HALAL={
-AAPL:['mix','تقنية — نشاط أساسي حلال'],MSFT:['mix','برمجيات — نشاط أساسي حلال'],NVDA:['mix','رقائق ذكاء اصطناعي — نشاط حلال'],
-AMZN:['mix','تجارة إلكترونية — فيها مبيعات كحول/محتوى ترفيهي بنسبة صغيرة، مختلف فيه'],TSLA:['mix','سيارات كهربائية — نشاط حلال'],
+AAPL:['mix','تقنية مباحة أصلًا، لكن دخل فوائد وديون ربوية — مشكوك بمعيار الصفر'],MSFT:['mix','برمجيات مباحة أصلًا، لكن دخل فوائد وديون ربوية — مشكوك بمعيار الصفر'],NVDA:['mix','رقائق مباحة أصلًا، لكن دخل فوائد/ديون — مشكوك بمعيار الصفر'],
+AMZN:['mix','تجارة إلكترونية — فيها مبيعات كحول/محتوى ترفيهي بنسبة صغيرة، مختلف فيه'],TSLA:['mix','سيارات كهربائية مباحة أصلًا، لكن تمويل/دخل فوائد — مشكوك بمعيار الصفر'],
 META:['mix','تواصل اجتماعي — إعلانات لمنتجات محرّمة أحيانًا، مختلف فيه'],
 'HSBA.L':['no','بنك تقليدي — فوائد ربوية'], 'BP.L':['mix','طاقة — نشاط مباح أصلًا مع ملاحظات بيئية وديون'],
-'SHEL.L':['mix','طاقة — نشاط مباح أصلًا مع ملاحظات بيئية وديون'],'AZN.L':['ok','أدوية — نشاط حلال'],
-'SAP.DE':['ok','برمجيات — نشاط حلال'],'SIE.DE':['mix','صناعة — لها تعرّض لقطاعات دفاعية/عسكرية'],
+'SHEL.L':['mix','طاقة — نشاط مباح أصلًا مع ملاحظات بيئية وديون'],'AZN.L':['unknown','أدوية — نشاط مباح، لكن لا دليل عندنا على صفر دخل محرّم وصفر ديون ربوية، فلا نحكم بالتوافق'],
+'SAP.DE':['unknown','برمجيات — نشاط مباح، لكن لا دليل عندنا على صفر دخل محرّم وصفر ديون ربوية، فلا نحكم بالتوافق'],'SIE.DE':['mix','صناعة — لها تعرّض لقطاعات دفاعية/عسكرية'],
 'ALV.DE':['no','تأمين تقليدي — استثمارات ربوية'],'BMW.DE':['mix','سيارات — تمويل ربوي تابع للشركة'],
-'MC.PA':['no','LVMH — قسم كبير للخمور والمشروبات الروحية'],'OR.PA':['ok','مستحضرات تجميل — نشاط حلال غالبًا'],
-'TTE.PA':['mix','طاقة — نشاط مباح أصلًا مع ملاحظات'],'SAN.PA':['ok','أدوية — نشاط حلال'],
+'MC.PA':['no','LVMH — قسم كبير للخمور والمشروبات الروحية'],'OR.PA':['unknown','مستحضرات تجميل — لا دليل عندنا على صفر دخل محرّم وصفر ديون ربوية، فلا نحكم بالتوافق'],
+'TTE.PA':['mix','طاقة — نشاط مباح أصلًا مع ملاحظات'],'SAN.PA':['unknown','أدوية — نشاط مباح، لكن لا دليل عندنا على صفر دخل محرّم وصفر ديون ربوية، فلا نحكم بالتوافق'],
 '7203.T':['mix','سيارات — تمويل ربوي تابع'],'6758.T':['mix','إلكترونيات وترفيه وخدمات مالية'],
 '9984.T':['mix','استثمار تقني — ديون مرتفعة'],
-'2222.SR':['mix','أرامكو — طاقة، متوافقة في قوائم شرعية كثيرة'],'1120.SR':['ok','مصرف الراجحي — بنك إسلامي'],
-'7010.SR':['ok','اتصالات — نشاط حلال'],
+'2222.SR':['mix','أرامكو — طاقة مباحة أصلًا، لكن عندها دخل فوائد وديون، وبمعيار الصفر الصارم هي مشكوك لا متوافق'],'1120.SR':['ok','مصرف الراجحي — بنك إسلامي'],
+'7010.SR':['unknown','اتصالات — نشاط مباح، لكن لا دليل عندنا على صفر دخل محرّم وصفر ديون ربوية، فلا نحكم بالتوافق'],
 'COMI.CA':['no','بنك تقليدي — فوائد ربوية'],'HRHO.CA':['no','خدمات مالية تقليدية — فوائد ربوية'],
 'EMAAR.AE':['mix','عقارات — تمويل وديون تحتاج فحصًا'],'DIB.AE':['ok','دبي الإسلامي — بنك إسلامي']};
-const HALAL_BADGE={ok:'<span class="dot" style="background:#2ecc71"></span><span class="badgeTxt" style="color:#2ecc71">متوافق</span>',mix:'<span class="dot" style="background:#e8bc67"></span><span class="badgeTxt" style="color:#e8bc67">مختلف فيه</span>',no:'<span class="dot" style="background:#ff5c5c"></span><span class="badgeTxt" style="color:#ff5c5c">غير متوافق</span>',unknown:'<span class="dot" style="background:#8a97a8"></span><span class="badgeTxt" style="color:#8a97a8">يحتاج فحصًا</span>'};
-$('halalOnly').onchange=render;
+const BADGE_LBL={ar:{ok:'متوافق بصرامة',mix:'مشكوك',no:'غير متوافق',unknown:'يحتاج فحصًا'},en:{ok:'Strictly compliant',mix:'Doubtful',no:'Non-compliant',unknown:'Needs screening'},fr:{ok:'Conforme (strict)',mix:'Douteux',no:'Non conforme',unknown:'À vérifier'}};
+const BADGE_COL={ok:'#2ecc71',mix:'#e8bc67',no:'#ff5c5c',unknown:'#8a97a8'};
+function halalBadge(k){const L=BADGE_LBL[LANG]||BADGE_LBL.en,c=BADGE_COL[k]||BADGE_COL.unknown;return `<span class="dot" style="background:${c}"></span><span class="badgeTxt" style="color:${c}">${L[k]||L.unknown}</span>`;}
+$('halalOnly').onchange=render;applyLang();
 
 
 Object.keys(MARKETS).forEach(c=>{let o=document.createElement('option');o.value=c;o.textContent=c;$('fCountry').appendChild(o)});
@@ -474,133 +489,39 @@ async function unifiedSearch(){const q=$('searchQ').value.trim().toLowerCase(),f
   for(const [sym,name] of MARKETS[c].stocks){
    if(q&&!(name.toLowerCase().includes(q)||sym.toLowerCase().includes(q)))continue;
    const hs=(HALAL[sym]||['unknown'])[0];if(fh&&hs!==fh)continue;
-   if(!prices[sym]){const qq=await quote(sym);if(qq)prices[sym]=qq;}
-   const p=prices[sym];if(!p)continue;
-   const ch=(p.price-p.prev)/p.prev*100;
-   if(fd==='up'&&ch<0)continue;if(fd==='down'&&ch>=0)continue;
-   if(fm&&p.price>fm)continue;
+   const p=prices[sym];const ch=p?(p.price-p.prev)/p.prev*100:0;
+   if(p&&fd==='up'&&ch<0)continue;if(p&&fd==='down'&&ch>=0)continue;
+   if(fm&&p&&p.price>fm)continue;
    rows+=`<div style="padding:8px;border-bottom:1px solid #1d2f4f;cursor:pointer" onclick="jumpTo('${c}','${sym}')">
-   <b>${name}</b> (${sym}) — ${c} — <b>${MARKETS[c].cur}${p.price.toFixed(2)}</b>
-   <span class="${ch>=0?'up':'down'}">${ch>=0?'▲':'▼'} ${Math.abs(ch).toFixed(2)}%</span> ${HALAL_BADGE[hs]}</div>`;}}
+   <b>${dispName(sym,name)}</b> (${sym}) — ${c} — <b>${p?MARKETS[c].cur+p.price.toFixed(2):'…'}</b>
+   <span class="${ch>=0?'up':'down'}">${ch>=0?'▲':'▼'} ${Math.abs(ch).toFixed(2)}%</span> ${halalBadge(hs)}</div>`;}}
  $('searchOut').innerHTML=rows||'لا نتائج مطابقة — جرّب توسيع الفلاتر.';}
+['fCountry','fHalal','fDir','fMax','searchQ'].forEach(id=>{const e=$(id);if(e){e.onchange=unifiedSearch;e.oninput=unifiedSearch;}});
 function jumpTo(c,sym){country=c;$('country').value=c;selected=sym;updateFlag();refresh();
  document.getElementById('mainMenu').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});}
-function calcPurify(){let holdings=0;for(const s in state.hold)if(prices[s])holdings+=state.hold[s]*prices[s].price;
+function calcPurify(){const scope=($('calcScope')||{}).value||'all';
+ const held=Object.keys(state.hold).filter(x=>state.hold[x]>0);
+ if(scope==='some'){$('calcPick').innerHTML=held.length?held.map(x=>`<label style="display:inline-block;margin:4px"><input type="checkbox" class="calcSel" value="${x}" checked onchange="calcPurify()"> ${x}</label>`).join(''):(LANG==='ar'?'لا استثمارات بعد.':'No investments yet.');}
+ else $('calcPick').innerHTML='';
+ const chosen=scope==='some'?[...document.querySelectorAll('.calcSel:checked')].map(e=>e.value):held;
+ let holdings=0;const byCountry={};
+ for(const x of chosen){if(!prices[x])continue;const v=state.hold[x]*priceUSD(x);holdings+=v;
+  const c=(state.holdCountry||{})[x]||country;byCountry[c]=(byCountry[c]||0)+v;}
  const tot=state.cash+holdings,profit=Math.max(0,tot-1000),pct=parseFloat($('purPct').value)||0;
  const pur=profit*pct/100,zakat=tot*0.025;
- $('purOut').innerHTML=`قيمة محفظتك: <b>$${tot.toFixed(2)}</b> • ربحك: <b>$${profit.toFixed(2)}</b><br>
- مبلغ التطهير (${pct}% من الربح): <b>$${pur.toFixed(2)}</b> يُتبرع به دون نية الصدقة<br>
- زكاة الأسهم (2.5% عند الحول): <b>$${zakat.toFixed(2)}</b>`;
- const M=MARKETS[country],greens=M.stocks.filter(([s])=>(HALAL[s]||[])[0]==='ok'&&prices[s]);
- if(greens.length){const avg=greens.reduce((a,[s])=>a+(prices[s].price-prices[s].prev)/prices[s].prev*100,0)/greens.length;
-  $('halalModel').innerHTML=`سلة حلال نموذجية (${greens.map(g=>g[1]).join('، ')}): أداء اليوم
-  <span class="${avg>=0?'up':'down'}"><b>${avg>=0?'▲':'▼'} ${Math.abs(avg).toFixed(2)}%</b></span> — قارنها بأداء محفظتك.`;}}
-
-
-const FLAG_CODES={"الجزائر":"dz","أمريكا": "us", "بريطانيا": "gb", "ألمانيا": "de", "فرنسا": "fr", "اليابان": "jp", "السعودية": "sa", "مصر": "eg", "الإمارات": "ae", "كندا": "ca", "أستراليا": "au", "سويسرا": "ch", "إسبانيا": "es", "هولندا": "nl", "السويد": "se", "النرويج": "no", "الدنمارك": "dk", "بلجيكا": "be", "النمسا": "at", "بولندا": "pl", "تركيا": "tr", "الهند": "in", "هونغ كونغ": "hk", "الصين": "cn", "سنغافورة": "sg", "كوريا": "kr", "تايوان": "tw", "إندونيسيا": "id", "ماليزيا": "my", "تايلاند": "th", "البرازيل": "br", "المكسيك": "mx", "جنوب أفريقيا": "za", "قطر": "qa", "الكويت": "kw", "البحرين": "bh", "عُمان": "om", "الأردن": "jo", "المغرب": "ma", "باكستان": "pk", "فيتنام": "vn", "الفلبين": "ph", "نيوزيلندا": "nz", "أيرلندا": "ie", "البرتغال": "pt", "اليونان": "gr", "فنلندا": "fi", "التشيك": "cz", "المجر": "hu", "تشيلي": "cl", "الأرجنتين": "ar"};
-
-function updateFlag(){const name=country;let code='dz';
- for(const k in FLAG_CODES)if(name.includes(k)){code=FLAG_CODES[k];break;}
- $('flagImg').src=`https://flagcdn.com/w160/${code}.png`;
- $('flagName').textContent=name;}
-
-
-// إعداد Supabase — يُملأ بعد إنشاء المشروع المجاني
-const SUPABASE_URL='', SUPABASE_ANON_KEY='';
-let sb=null,currentUser=null;
-if(SUPABASE_URL&&window.supabase){sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
- sb.auth.getSession().then(({data})=>setUser(data.session?.user||null));
- sb.auth.onAuthStateChange((e,s)=>setUser(s?.user||null));}
-function setUser(u){currentUser=u;
- $('authBox').style.display=u?'none':'block';$('userBox').style.display=u?'block':'none';
- if(u){$('userName').textContent=u.user_metadata?.full_name||u.email;loadCloud();loadBoard();}}
-function needSetup(){if(sb)return false;
- $('authMsg').textContent='ربط الحسابات جاهز في الكود وبانتظار تفعيل مشروع Supabase المجاني.';return true;}
-async function signInGoogle(){if(needSetup())return;
- await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href}});}
-async function signInEmail(){if(needSetup())return;const em=$('authEmail').value.trim();
- if(!em){$('authMsg').textContent='اكتب إيميلك الأول.';return;}
- const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.href}});
- $('authMsg').textContent=error?('تعذر الإرسال: '+error.message):'وصلك رابط دخول على إيميلك — اضغطه وتدخل فورًا من غير كلمة سر.';}
-async function signOut(){if(sb)await sb.auth.signOut();}
-async function saveCloud(){if(!sb||!currentUser)return;
- await sb.from('portfolios').upsert({user_id:currentUser.id,
-  name:currentUser.user_metadata?.full_name||currentUser.email,
-  cash:state.cash,hold:state.hold,total:totalValue(),updated_at:new Date().toISOString()});}
-async function loadCloud(){if(!sb||!currentUser)return;
- const {data}=await sb.from('portfolios').select('*').eq('user_id',currentUser.id).single();
- if(data){state={cash:data.cash,hold:data.hold||{}};save();render();}}
-async function loadBoard(){if(!sb)return;
- const {data}=await sb.from('portfolios').select('name,total').order('total',{ascending:false}).limit(10);
- if(data&&data.length)$('leaderboard').innerHTML=data.map((r,i)=>
-  `${i+1}. <b>${r.name}</b> — $${Number(r.total).toFixed(2)}`).join('<br>');}
-function totalValue(){let t=state.cash;for(const s in state.hold)if(prices[s])t+=state.hold[s]*priceUSD(s);return t;}
-setInterval(saveCloud,30000);
-
-
-function setMode(m){document.body.classList.toggle('phone',m==='phone');
- $('modePhone').classList.toggle('on',m==='phone');
- $('modeBrowser').classList.toggle('on',m==='browser');
- localStorage.setItem('bourseMode',m);}
-function showTab(t,btn){document.querySelectorAll('#mainMenu button').forEach(b=>b.classList.remove('on'));
- btn.classList.add('on');
- document.querySelectorAll('[data-tab]').forEach(el=>el.style.display=el.dataset.tab===t?'':'none');
- document.getElementById('mainMenu').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});}
-function assignTabs(){document.querySelectorAll('.card').forEach(c=>{if(c.dataset.tab)return;const tx=c.textContent;
- if(tx.includes('البحث الموحّد'))c.dataset.tab='search';
- else if(tx.includes('الاستثمار الحلال —')||tx.includes('حاسبة تطهير'))c.dataset.tab='halal';
- else if(tx.includes('مساعد ذكاء اصطناعي'))c.dataset.tab='ai';
- else if(tx.includes('حسابي')&&tx.includes('لوحة الصدارة'))c.dataset.tab='account';
- else if(tx.includes('تعلّم التداول')||c.querySelector('[data-i="learn"]'))c.dataset.tab='learn';
- else if(!c.querySelector('#flagImg')&&!c.classList.contains('modebar'))c.dataset.tab='market';});
- document.querySelectorAll('[data-tab]').forEach(el=>el.style.display=el.dataset.tab==='market'?'':'none');}
-assignTabs();
-setMode(localStorage.getItem('bourseMode')||(innerWidth<600?'phone':'browser'));
-
-const aiP=$('aiProvider');
-aiP.onchange=()=>{$('customRow').style.display=aiP.value==='custom'?'block':'none';
- $('aiKey').value=localStorage.getItem('aiKey_'+aiP.value)||'';};
-$('aiKey').onchange=()=>localStorage.setItem('aiKey_'+aiP.value,$('aiKey').value);
-function marketContext(){const M=MARKETS[country];let s=`السوق: ${country}، المؤشر ${M.indexName}: ${$('indexVal').textContent}. الأسعار الحقيقية الآن:\n`;
- for(const [sym,name] of M.stocks){const q=prices[sym];if(q)s+=`${name} (${sym}): ${q.price}، تغير اليوم ${((q.price-q.prev)/q.prev*100).toFixed(2)}%\n`;}
- s+=`محفظة المستخدم الافتراضية: نقد $${state.cash.toFixed(2)}، أسهم: ${JSON.stringify(state.hold)}.`;
- return s;}
-function buildPrompt(){const q=$('aiQ').value||'حلّل هذا السوق اليوم باحترافية: الاتجاه العام، أقوى وأضعف الأسهم، وماذا يفعل مبتدئ يتعلم التداول؟';
- const halalNote=$('halalOnly').checked?' المستخدم يلتزم بالاستثمار الحلال فقط: راعِ الفحص الشرعي (لا خمور ولا قمار ولا ربا ولا صناعة سلاح) في كل توصية.':'';
- return `أنت محلل أسواق مالية محترف يعلّم مبتدئًا.${halalNote}  ${marketContext()}\nسؤال المستخدم: ${q}\nأجب بلغة المستخدم، ببساطة واحترافية، مع تنبيه أن هذا تعليمي وليس نصيحة استثمارية.`;}
-function copyPrompt(){navigator.clipboard.writeText(buildPrompt()).then(()=>
- $('aiOut').textContent='✅ اتنسخ التحليل — الصقه في ChatGPT أو Gemini أو Claude أو Muse أو أي أداة، وهيحلّل لك السوق بالأرقام الحقيقية.');}
-async function askAI(){const key=$('aiKey').value.trim(),out=$('aiOut');
- if(!key){out.textContent='حط مفتاح API الخاص بك، أو استخدم زر النسخ المجاني.';return;}
- out.textContent='جاري التحليل…';const prompt=buildPrompt();
- try{let text='';
-  if(aiP.value==='gemini'){const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${key}`,
-   {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})});
-   const j=await r.json();text=j.candidates?.[0]?.content?.parts?.[0]?.text||JSON.stringify(j).slice(0,500);}
-  else if(aiP.value==='claude'){const r=await fetch('https://api.anthropic.com/v1/messages',
-   {method:'POST',headers:{'Content-Type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
-   body:JSON.stringify({model:'claude-sonnet-4-5',max_tokens:1024,messages:[{role:'user',content:prompt}]})});
-   const j=await r.json();text=j.content?.[0]?.text||JSON.stringify(j).slice(0,500);}
-  else{const url=aiP.value==='custom'?$('aiUrl').value.trim():'https://api.openai.com/v1/chat/completions';
-   const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},
-   body:JSON.stringify({model:'gpt-4o-mini',messages:[{role:'user',content:prompt}]})});
-   const j=await r.json();text=j.choices?.[0]?.message?.content||JSON.stringify(j).slice(0,500);}
-  out.textContent=text;}catch(e){out.textContent='تعذر الاتصال بالأداة: '+e.message+' — جرّب زر النسخ المجاني.';}}
-
-refresh();setInterval(refresh,60000);
-
-// --- all most-active companies (live screener) ---
-async function loadAllActive(){
- try{
-  const u='https://query2.finance.yahoo.com/v1/finance/screener/predefined/saved?scrIds=most_actives&count=100';
-  const r=await fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(u));
-  const d=await r.json();const qs=d.finance.result[0].quotes;
-  const usKey=Object.keys(MARKETS).find(k=>k.includes('NASDAQ'));
-  const have=new Set(MARKETS[usKey].stocks.map(s=>s[0]));
-  for(const q of qs){if(!have.has(q.symbol)){MARKETS[usKey].stocks.push([q.symbol,q.shortName||q.symbol]);have.add(q.symbol);}
-   if(q.regularMarketPrice)prices[q.symbol]={price:q.regularMarketPrice,prev:q.regularMarketPrice/(1+(q.regularMarketChangePercent||0)/100),closes:(history[q.symbol]||[])};}
-  if(country===usKey)render();
- }catch(e){}
-}
-loadAllActive();setInterval(loadAllActive,300000);
+ $('purOut').innerHTML=LANG==='ar'
+  ?`قيمة محفظتك (بالدولار بعد تحويل العملات): <b>$${tot.toFixed(2)}</b> • ربحك: <b>$${profit.toFixed(2)}</b><br>مبلغ التطهير (${pct}% من الربح): <b>$${pur.toFixed(2)}</b> يُتبرع به دون نية الصدقة<br>زكاة الأسهم (2.5% عند الحول): <b>$${zakat.toFixed(2)}</b>`
+  :`Portfolio value (USD, currencies converted): <b>$${tot.toFixed(2)}</b> • Profit: <b>$${profit.toFixed(2)}</b><br>Purification (${pct}% of profit): <b>$${pur.toFixed(2)}</b><br>Zakat (2.5% after a full year): <b>$${zakat.toFixed(2)}</b>`;
+ const alloc=Object.entries(byCountry).filter(([,v])=>v>0);
+ $('allocOut').innerHTML=alloc.length&&holdings>0
+  ?(LANG==='ar'?'<b>توزيع استثماراتك على البلدان:</b> ':'<b>Your allocation by country:</b> ')+alloc.map(([c,v])=>`${c}: <b>${(v/holdings*100).toFixed(1)}%</b> ($${v.toFixed(2)})`).join(' • ')
+  :(LANG==='ar'?'توزيع البلدان يظهر هنا بعد أول عملية شراء.':'Country allocation appears here after your first purchase.');
+ let greens=[];for(const c in MARKETS)for(const [sym,name] of MARKETS[c].stocks)
+  if((HALAL[sym]||[])[0]==='ok'&&prices[sym])greens.push([sym,name]);
+ if(greens.length){const avg=greens.reduce((a,[sym])=>a+(prices[sym].price-prices[sym].prev)/prices[sym].prev*100,0)/greens.length;
+  $('halalModel').innerHTML=(LANG==='ar'?`سلة متوافقة بصرامة (${greens.map(g=>dispName(g[0],g[1])).join('، ')}): أداء اليوم `:`Strictly compliant basket (${greens.map(g=>dispName(g[0],g[1])).join(', ')}): today `)+`<span class="${avg>=0?'up':'down'}"><b>${avg>=0?'▲':'▼'} ${Math.abs(avg).toFixed(2)}%</b></span>`;}
+ else $('halalModel').textContent=LANG==='ar'
+  ?'لا سهم متوافق بصرامة بسعر متاح بعد في الأسواق المحمّلة — بمعيار الصفر لا نضع أي سهم هنا حتى يثبت توافقه ويصل سعره.'
+  :'No strictly compliant stock with a loaded price yet — under zero tolerance we place nothing here until compliance is proven and its price loads.';}
+loadAllActive();setInterval(loadAllActive,300000);setTimeout(calcPurify,2500);setInterval(calcPurify,60000);
 </script></div></body></html>
